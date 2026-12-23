@@ -9,7 +9,7 @@ snelheid, SEO en leadgeneratie.
 - **Tailwind CSS 3.4** — premium kleurenpalet (zand / espresso / terracotta)
 - **Google Tag Manager** (GTM-WB3H7L6W) — GA4 draait via de GTM-container
 - **Google Search Console** verificatie in metadata
-- **Formspree** contactformulier (f/mwlpkgrr)
+- **Resend** transactionele e-mail voor contactaanvragen (interne aanvraag + automatische bevestiging)
 - **Elfsight** Google Reviews widget
 - Geoptimaliseerde afbeeldingen (avif/webp via `next/image`)
 
@@ -35,7 +35,7 @@ npm start
 | `/kraamzorg` | Uitleg diensten, 3-stappenplan, FAQ |
 | `/over-mij` | Persoonlijk verhaal + credentials van Cindy |
 | `/reviews` | Elfsight Google Reviews + review-CTA |
-| `/contact` | Contactgegevens, kaart, Formspree-formulier |
+| `/contact` | Contactgegevens, kaart, aanvraagformulier via Resend |
 
 De hoofd-conversieknop "Meld je aan" verwijst naar:
 `https://cindyskraamzorg.mijngeboortezorg.nl/Aanvragen/kraamzorg?mode=frame`
