@@ -145,10 +145,6 @@ export default function Footer() {
           <div>
             <FooterHeading>Werkgebieden</FooterHeading>
 
-            <p className="mb-5 max-w-xs text-sm leading-6 text-sand/55">
-              Persoonlijke kraamzorg in Hellevoetsluis en omliggende plaatsen.
-            </p>
-
             <ul className="grid grid-cols-1 gap-3">
               {werkgebieden.map((gebied) => (
                 <li key={gebied.href}>
@@ -248,12 +244,12 @@ export default function Footer() {
         </div>
 
         {/* Samenwerkingen en netwerk */}
-        <div className="mt-16 flex flex-col gap-5 border-t border-sand/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-sand/40">
+        <div className="mt-16 flex flex-col items-start gap-5 border-t border-sand/10 pt-8 sm:flex-row sm:items-center sm:gap-10">
+          <p className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-sand/40">
             Samenwerkingen
           </p>
 
-          <div className="flex flex-wrap gap-x-7 gap-y-3">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             {samenwerkingen.map((item) => (
               <a
                 key={item.name}
