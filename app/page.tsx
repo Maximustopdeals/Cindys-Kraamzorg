@@ -136,16 +136,17 @@ export default function Home() {
             </p>
 
             <h1 className="h-serif animate-fade-up text-4xl leading-[1.1] text-white sm:text-5xl lg:text-6xl">
-              Persoonlijke kraamzorg met rust, liefde &amp; ervaring
+              Persoonlijke kraamzorg in Hellevoetsluis en omgeving
             </h1>
 
             <div className="my-8 mx-auto h-px w-24 bg-blush/60 sm:mx-0" />
 
             <p className="animate-fade-up text-lg leading-relaxed text-white/90 [animation-delay:150ms]">
-              Bij Cindy&apos;s Kraamzorg draait alles om jouw vertrouwen en
-              comfort. Met meer dan 22 jaar ervaring als kraamverzorgende
-              begeleid ik jullie eerste dagen als gezin, warm, deskundig en
-              afgestemd op jullie wensen.
+              Bij Cindy&apos;s Kraamzorg draait alles om vertrouwen, rust en
+              persoonlijke aandacht. Vanuit Hellevoetsluis begeleid ik gezinnen
+              in de omgeving tijdens de eerste bijzondere dagen na de geboorte.
+              Met meer dan 22 jaar ervaring als kraamverzorgende bied ik warme,
+              deskundige kraamzorg die aansluit bij jullie wensen.
             </p>
 
             <div className="animate-fade-up mt-10 flex flex-wrap items-center justify-center gap-4 sm:justify-start [animation-delay:300ms]">

@@ -6,7 +6,7 @@ import { AANMELD_URL } from "@/components/Navbar";
 export const metadata: Metadata = {
   title: "Kraamzorg aan huis in Hellevoetsluis | Wat kan je verwachten?",
   description:
-    "Alles over kraamzorg bij Cindy's Kraamzorg: wat doet een kraamverzorgende, welke uren heb je recht op en wat neemt Cindy uit handen? Lees het hier en vraag eenvoudig aan.",
+    "Ontdek wat persoonlijke kraamzorg aan huis inhoudt. Cindy begeleidt gezinnen in Hellevoetsluis en omgeving met meer dan 22 jaar ervaring. Lees wat je kunt verwachten.",
   openGraph: {
     type: "website",
     url: "https://cindyskraamzorg.nl/kraamzorg",
@@ -112,14 +112,17 @@ export default function KraamzorgPage() {
             </p>
 
             <h1 className="h-serif animate-fade-up text-4xl leading-[1.1] text-white sm:text-5xl">
-              Liefdevolle kraamzorg, volledig afgestemd op jullie gezin
+              Persoonlijke kraamzorg aan huis: wat kun je verwachten?
             </h1>
 
             <div className="my-8 mx-auto h-px w-24 bg-blush/60 sm:mx-0" />
 
             <p className="animate-fade-up text-lg leading-relaxed text-white/90 [animation-delay:150ms]">
-              De eerste week met je baby is magisch en intens. Ik neem je zorgen
-              uit handen, zodat jij kunt genieten van deze kostbare dagen.
+              De eerste week met je baby is bijzonder en intens. Vanuit
+              Hellevoetsluis bied ik persoonlijke kraamzorg aan gezinnen in de
+              omgeving. Met deskundige begeleiding, praktische ondersteuning
+              en aandacht voor moeder, baby en het hele gezin help ik jullie om
+              samen een fijne start te maken.
             </p>
           </div>
         </div>
@@ -168,7 +171,12 @@ export default function KraamzorgPage() {
             ))}
           </ol>
           <div className="mt-12 text-center">
-            <a href={AANMELD_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <a
+              href={AANMELD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
               Start met stap 1: meld je aan
             </a>
           </div>
@@ -189,7 +197,9 @@ export default function KraamzorgPage() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-espresso [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span className="text-terracotta transition-transform duration-300 group-open:rotate-45">+</span>
+                  <span className="text-terracotta transition-transform duration-300 group-open:rotate-45">
+                    +
+                  </span>
                 </summary>
                 <p className="mt-4 leading-relaxed text-ink/70">{f.a}</p>
               </details>
