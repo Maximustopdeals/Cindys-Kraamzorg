@@ -5,7 +5,22 @@ import CtaBand from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "Over mij | Cindy Koppenaal Steeg, kraamverzorgende in Hellevoetsluis",
   description:
-    "Leer Cindy kennen: al sinds 2003 kraamverzorgende, moeder van vier kinderen, trotse oma en werkbegeleider in de kraamzorg. Erkend door KCKZ.",
+    "Leer Cindy kennen: kraamverzorgende met meer dan 22 jaar ervaring, moeder en trotse oma. Ook actief als werkbegeleider in de kraamzorg. Erkend door KCKZ.",
+  openGraph: {
+    type: "website",
+    url: "https://cindyskraamzorg.nl/over-mij",
+    siteName: "Cindy's Kraamzorg",
+    locale: "nl_NL",
+    images: [
+      {
+        url: "https://cindyskraamzorg.nl/images/cindy-over-mij.webp",
+        alt: "Cindy, kraamverzorgende bij Cindy's Kraamzorg",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/over-mij",
+  },
 };
 
 const stats = [
@@ -24,9 +39,7 @@ const punten = [
 export default function OverMijPage() {
   return (
     <>
-      {/* ============ HERO — high-end & rustig ============ */}
       <section className="relative overflow-hidden bg-cream pt-32 pb-20 sm:pt-40 sm:pb-24">
-        {/* Subtiel decoratief element */}
         <div
           className="pointer-events-none absolute -right-32 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-blush/30 blur-3xl"
           aria-hidden="true"
@@ -34,40 +47,32 @@ export default function OverMijPage() {
 
         <div className="container-site relative">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Tekst links */}
             <div className="order-2 text-center lg:order-1 lg:text-left">
-              {/* Badge */}
               <p className="eyebrow mb-6">Over mij</p>
 
-              {/* H1 */}
               <h1 className="h-serif text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
                 Cindy Koppenaal Steeg
               </h1>
 
-              {/* Sierlijn */}
               <div className="my-8 flex items-center justify-center gap-4 lg:justify-start">
                 <span className="h-px w-16 bg-terracotta/40" />
                 <span className="text-terracotta">✦</span>
                 <span className="h-px w-16 bg-terracotta/40" />
               </div>
 
-              {/* Subtitel */}
               <p className="text-lg leading-relaxed text-ink/80 sm:text-xl">
-                Kraamverzorgende uit Hellevoetsluis. Al 22+ jaar met hart en
-                ziel verbonden aan het mooiste vak ter wereld.
+                Kraamverzorgende uit Hellevoetsluis. Met meer dan 22 jaar
+                ervaring als kraamverzorgende en een groot hart voor ieder gezin.
               </p>
             </div>
 
-            {/* Portret rechts — rond */}
             <div className="relative order-1 mx-auto lg:order-2 lg:mx-0">
               <div className="relative h-64 w-64 sm:h-80 sm:w-80 lg:h-96 lg:w-96">
-                {/* Zachte gloed achter portret */}
                 <div
                   className="absolute -inset-6 rounded-full bg-blush/50 blur-2xl"
                   aria-hidden="true"
                 />
 
-                {/* Rond portret */}
                 <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-white shadow-soft">
                   <Image
                     src="/images/cindy-over-mij.webp"
@@ -80,7 +85,6 @@ export default function OverMijPage() {
                   />
                 </div>
 
-                {/* Klein accent-element */}
                 <div className="absolute -bottom-4 -right-4 flex h-20 w-20 items-center justify-center rounded-full bg-terracotta text-white shadow-card">
                   <div className="text-center leading-none">
                     <span className="h-serif block text-2xl">22+</span>
@@ -95,7 +99,6 @@ export default function OverMijPage() {
         </div>
       </section>
 
-      {/* ============ VERHAAL ============ */}
       <section className="py-20 sm:py-24">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <div>
@@ -114,9 +117,13 @@ export default function OverMijPage() {
                 geweest om kraamzorg te mogen bieden aan al mijn kleinkinderen.
               </p>
               <p>
-                <strong>Sinds 2003</strong> werk ik als kraamverzorgster. Al ruim 22 jaar mag ik gezinnen begeleiden tijdens een van de meest bijzondere periodes in hun leven. Het is een voorrecht om ouders en baby&apos;s een fijne start te geven, en dat doe ik nog iedere dag met evenveel liefde en toewijding. Door regelmatige
-                bijscholing en diverse certificaten waaronder mijn
-                <strong> EHBO-diploma</strong> blijf ik mijn kennis en vaardigheden
+                Ik heb <strong>meer dan 22 jaar ervaring als kraamverzorgende</strong>.
+                Al die jaren mag ik gezinnen begeleiden tijdens een van de meest
+                bijzondere periodes in hun leven. Het is een voorrecht om ouders
+                en baby&apos;s een fijne start te geven, en dat doe ik nog iedere
+                dag met evenveel liefde en toewijding. Door regelmatige
+                bijscholing en diverse certificaten, waaronder mijn
+                <strong> EHBO-diploma</strong>, blijf ik mijn kennis en vaardigheden
                 voortdurend uitbreiden.
               </p>
               <p>
@@ -134,6 +141,7 @@ export default function OverMijPage() {
               </p>
             </div>
           </div>
+
           <div className="relative">
             <div className="absolute -inset-3 rounded-[2rem] bg-blush/40" aria-hidden="true" />
             <Image
@@ -147,7 +155,6 @@ export default function OverMijPage() {
         </div>
       </section>
 
-      {/* ============ STATS ============ */}
       <section className="bg-cream py-16">
         <div className="container-site grid gap-8 text-center sm:grid-cols-3">
           {stats.map((s) => (
@@ -161,7 +168,6 @@ export default function OverMijPage() {
         </div>
       </section>
 
-      {/* ============ PASSIE ============ */}
       <section className="py-20 sm:py-24">
         <div className="container-site max-w-3xl text-center">
           <p className="eyebrow mb-3">Persoonlijk</p>

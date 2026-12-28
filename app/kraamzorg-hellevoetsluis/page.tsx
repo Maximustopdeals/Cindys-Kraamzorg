@@ -1,72 +1,104 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const PAGE_URL = `${SITE_URL}/kraamzorg-hellevoetsluis`;
+
 export const metadata: Metadata = {
   title: "Kraamzorg Hellevoetsluis | Persoonlijke zorg aan huis door Cindy",
   description:
-    "Kraamzorg in Hellevoetsluis van Cindy: al 22 jaar ervaring, erkend door KCKZ. Zorg voor moeder en baby, borstvoedingsadvies en praktische hulp. Vraag vrijblijvend aan.",
-  alternates: { canonical: "https://cindyskraamzorg.nl/kraamzorg-hellevoetsluis" },
+    "Persoonlijke kraamzorg in Hellevoetsluis door Cindy. Met meer dan 22 jaar ervaring als kraamverzorgende en erkend door KCKZ. Ondersteuning voor moeder en baby, borstvoedingsadvies en praktische hulp.",
+  openGraph: {
+    type: "website",
+    url: "https://cindyskraamzorg.nl/kraamzorg-hellevoetsluis",
+    siteName: "Cindy's Kraamzorg",
+    locale: "nl_NL",
+    images: [
+      {
+        url: "https://cindyskraamzorg.nl/images/hero-hellevoetsluis.jpg",
+        alt: "Persoonlijke kraamzorg in Hellevoetsluis",
+      },
+    ],
+  },
+  alternates: {
+    canonical: PAGE_URL,
+  },
 };
 
 const punten = [
-  "Snel ter plaatse in heel Hellevoetsluis",
+  "Persoonlijke kraamzorg aan huis in Hellevoetsluis",
   "Korte lijnen met verloskundigen uit de regio",
-  "Thuisbevalling of poliklinisch: ik ben er zodra je baby er is",
-  "Erkend door KCKZ en volledig vergoed uit het basispakket",
+  "Ondersteuning bij thuisbevallingen en na een poliklinische bevalling",
+  "Erkend door KCKZ",
 ];
 
 const faqs = [
   {
-    q: "Hoe snel ben je bij mij in Hellevoetsluis?",
-    a: "Omdat ik zelf in Hellevoetsluis woon, ben ik doorgaans binnen 15 tot 30 minuten bij je aan huis ook 's nachts als dat nodig is.",
+    q: "Hoe snel kun je bij mij zijn in Hellevoetsluis?",
+    a: "De aankomsttijd hangt af van de situatie, het moment en de gemaakte afspraken. Neem bij een naderende bevalling tijdig contact op, zodat we samen met je verloskundige kunnen afstemmen wanneer de kraamzorg nodig is.",
   },
   {
     q: "Begeleid je ook thuisbevallingen in Hellevoetsluis?",
-    a: "Zeker. Bij een thuisbevalling in overleg met je verloskundige ben ik vanaf het moment van de bevalling aanwezig om direct over te nemen in de kraamzorg.",
+    a: "Ja, ook bij een thuisbevalling kan ik de kraamzorg verzorgen. We stemmen de ondersteuning af met jou en je verloskundige, zodat de zorg aansluit op het verloop van de bevalling.",
   },
   {
     q: "Kan ik ook kraamzorg krijgen na een poliklinische bevalling?",
-    a: "Ja, na een poliklinische (poli) bevalling kom ik je thuis opvangen. We stemmen vooraf af wanneer je naar huis mag en hoe laat ik er ben.",
+    a: "Ja, ook na een poliklinische bevalling kan ik je thuis ondersteunen. We stemmen vooraf af wanneer je naar huis gaat en wanneer de kraamzorg begint.",
   },
   {
     q: "Hoe vraag ik kraamzorg aan in Hellevoetsluis?",
-    a: "Via het aanmeldformulier op deze website, telefonisch op 06-10890534 of per e-mail. Bij voorkeur zodra je weet dat je zwanger bent, zo ben je verzekerd van een plek wanneer je die nodig hebt.",
+    a: "Je kunt kraamzorg aanvragen via het aanmeldformulier op deze website, telefonisch via 06 - 10 89 05 34 of per e-mail. Meld je bij voorkeur aan zodra je weet dat je zwanger bent. Na je aanmelding stemmen we de mogelijkheden en beschikbaarheid met je af.",
   },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "MedicalWebPage",
-  name: "Kraamzorg in Hellevoetsluis",
-  url: "https://cindyskraamzorg.nl/kraamzorg-hellevoetsluis",
-  about: {
-    "@type": "MedicalBusiness",
-    name: "Cindy's Kraamzorg",
-    telephone: "+31610890534",
-    areaServed: { "@type": "City", name: "Hellevoetsluis" },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Struytse Hoeck 106",
-      postalCode: "3224 HB",
-      addressLocality: "Hellevoetsluis",
-      addressCountry: "NL",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: "Kraamzorg in Hellevoetsluis",
+      description:
+        "Persoonlijke kraamzorg aan huis in Hellevoetsluis door Cindy's Kraamzorg.",
+      inLanguage: "nl-NL",
+      about: {
+        "@id": BUSINESS_ID,
+      },
+      breadcrumb: {
+        "@id": `${PAGE_URL}#breadcrumb`,
+      },
     },
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://cindyskraamzorg.nl/" },
-      { "@type": "ListItem", position: 2, name: "Kraamzorg Hellevoetsluis", item: "https://cindyskraamzorg.nl/kraamzorg-hellevoetsluis" },
-    ],
-  },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Kraamzorg Hellevoetsluis",
+          item: PAGE_URL,
+        },
+      ],
+    },
+  ],
 };
+
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
 export default function Page() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString }}
       />
 
       {/* ============ HERO — high-end ============ */}
@@ -91,9 +123,8 @@ export default function Page() {
             </div>
 
             <p className="text-lg leading-relaxed text-ink/80 sm:text-xl">
-              Persoonlijke kraamzorg aan huis, vanuit de eigen plaats. Cindy
-              woont en werkt in Hellevoetsluis — dus altijd dichtbij als je
-              haar nodig hebt.
+              Persoonlijke kraamzorg aan huis in Hellevoetsluis. Met aandacht
+              voor jou, je baby en een fijne start van jullie gezin.
             </p>
           </div>
         </div>
@@ -104,33 +135,42 @@ export default function Page() {
         <div className="container-site">
           <div className="mx-auto max-w-3xl">
             <p className="eyebrow mb-3">Kraamzorg in Hellevoetsluis</p>
+
             <h2 className="h-serif text-3xl sm:text-4xl">
-              Jouw kraamverzorgende om de hoek
+              Persoonlijke kraamzorg dichtbij
             </h2>
+
             <div className="divider-leaf mt-6 mb-6">✦</div>
+
             <div className="space-y-4 leading-relaxed">
               <p>
-                Hellevoetsluis is de thuisbasis van Cindy&apos;s Kraamzorg. Vanuit de
-                Struytse Hoeck ben ik binnen enkele minuten bij je aan huis — of
-                je nu in de oude binnenstad woont, in Nieuw-Helvoet of aan de
-                rand van de gemeente richting Nieuwenhoorn of Zuidland.
+                Verwacht je een kindje en woon je in Hellevoetsluis? Cindy&apos;s
+                Kraamzorg biedt persoonlijke kraamzorg aan huis. Tijdens de
+                kraamweek is er aandacht voor jouw herstel, de verzorging van
+                je baby en het vertrouwen om samen aan jullie nieuwe
+                gezinssituatie te wennen.
               </p>
+
               <p>
-                Als ervaren kraamverzorgende ken ik de regio en de lokale
-                verloskundigenpraktijken goed. Dat betekent korte lijnen: bij
-                vragen of twijfel over het herstel of de baby schakelen we
-                indien nodig direct met je verloskundige.
+                Met meer dan 22 jaar ervaring als kraamverzorgende weet Cindy
+                hoe belangrijk rust, persoonlijke aandacht en duidelijke
+                communicatie zijn. Ook de samenwerking met verloskundigen uit
+                de regio is daarbij waardevol.
               </p>
+
               <p>
-                Van de eerste controles na de thuisbevalling tot ondersteuning
-                na een poliklinische bevalling in het ziekenhuis — ik zorg dat
-                jij je kunt focussen op wat echt telt: je nieuwe kindje.
+                Of je nu thuis bevalt of na een poliklinische bevalling naar
+                huis gaat: de kraamzorg wordt afgestemd op jouw situatie en de
+                behoeften van jou en je baby.
               </p>
             </div>
+
             <ul className="mt-8 space-y-4">
               {punten.map((p) => (
                 <li key={p} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-terracotta/15 text-sm text-terracotta">✦</span>
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-terracotta/15 text-sm text-terracotta">
+                    ✦
+                  </span>
                   <span className="text-ink/80">{p}</span>
                 </li>
               ))}
@@ -144,10 +184,12 @@ export default function Page() {
         <div className="container-site max-w-3xl">
           <div className="text-center">
             <p className="eyebrow mb-3">Goed om te weten</p>
+
             <h2 className="h-serif text-3xl sm:text-4xl">
               Veelgestelde vragen over kraamzorg in Hellevoetsluis
             </h2>
           </div>
+
           <div className="mt-10 space-y-4">
             {faqs.map((f) => (
               <details
@@ -156,8 +198,11 @@ export default function Page() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-espresso [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span className="text-terracotta transition-transform duration-300 group-open:rotate-45">+</span>
+                  <span className="text-terracotta transition-transform duration-300 group-open:rotate-45">
+                    +
+                  </span>
                 </summary>
+
                 <p className="mt-4 leading-relaxed text-ink/70">{f.a}</p>
               </details>
             ))}
@@ -168,7 +213,7 @@ export default function Page() {
       <CtaBand
         eyebrow="Woon je in Hellevoetsluis?"
         title="Meld je aan voor persoonlijke kraamzorg in je eigen plaats"
-        description="De agenda vult zich snel — meld je tijdig aan voor een zorgeloze kraamweek."
+        description="Neem tijdig contact op, zodat we samen de mogelijkheden en beschikbaarheid voor jouw kraamweek kunnen bespreken."
       />
     </>
   );

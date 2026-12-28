@@ -1,30 +1,32 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 
-const pageUrl = "https://cindyskraamzorg.nl/kraamzorg-rotterdam-zuid";
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const pageUrl = `${SITE_URL}/kraamzorg-rotterdam-zuid`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cindyskraamzorg.nl"),
+  metadataBase: new URL(SITE_URL),
   title: "Kraamzorg Rotterdam-Zuid | Persoonlijke kraamzorg van Cindy",
   description:
-    "Persoonlijke kraamzorg in Rotterdam-Zuid van Cindy. 23 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin. Vraag kraamzorg aan.",
+    "Persoonlijke kraamzorg in Rotterdam-Zuid van Cindy. Meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
   alternates: {
-    canonical: "/kraamzorg-rotterdam-zuid",
+    canonical: pageUrl,
   },
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "/kraamzorg-rotterdam-zuid",
+    url: pageUrl,
     siteName: "Cindy's Kraamzorg",
     title: "Kraamzorg Rotterdam-Zuid | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Rotterdam-Zuid van Cindy. 23 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
+      "Persoonlijke kraamzorg in Rotterdam-Zuid van Cindy. Meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
     images: [
       {
-        url: "/images/og-rotterdam-zuid.jpg",
+        url: "/images/cindy-hero.webp",
         width: 1200,
         height: 630,
-        alt: "Kraamzorg in Rotterdam-Zuid — Cindy's Kraamzorg",
+        alt: "Cindy's Kraamzorg — persoonlijke kraamzorg",
       },
     ],
   },
@@ -32,8 +34,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kraamzorg Rotterdam-Zuid | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Rotterdam-Zuid van Cindy. 23 jaar ervaring, erkend door KCKZ.",
-    images: ["/images/og-rotterdam-zuid.jpg"],
+      "Persoonlijke kraamzorg in Rotterdam-Zuid. Meer dan 22 jaar ervaring als kraamverzorgende.",
+    images: ["/images/cindy-hero.webp"],
   },
   robots: {
     index: true,
@@ -65,32 +67,32 @@ const wijken = [
 ];
 
 const punten = [
-  "Kraamzorg in heel Rotterdam-Zuid",
-  "Van Charlois tot IJsselmonde en van Feijenoord tot Hoogvliet",
-  "Korte lijnen met verloskundigen uit de regio",
-  "Ook begeleiding na een bevalling in het ziekenhuis (Maasstad, Ikazia, Erasmus MC)",
+  "Persoonlijke kraamzorg in Rotterdam-Zuid en omgeving",
+  "Aandacht voor gezinnen in verschillende wijken en buurten",
+  "Afstemming met jullie verloskundige waar dat nodig is",
+  "Ook kraamzorg na een ziekenhuisbevalling",
 ];
 
 const faqs = [
   {
     q: "In welke wijken van Rotterdam-Zuid werk je?",
-    a: "Ik bied kraamzorg in heel Rotterdam-Zuid: Charlois, Feijenoord, IJsselmonde, Hoogvliet, Pernis, Katendrecht, Vreewijk, Lombardijen, Beverwaard, Hillesluis en omringende wijken. Ook in Barendrecht en Rhoon/Poortugaal kun je bij mij terecht. Vooraf bespreken we jullie wensen en maken we duidelijke afspraken.",
+    a: "Ik richt mij op gezinnen in verschillende wijken van Rotterdam-Zuid, waaronder Charlois, Feijenoord, IJsselmonde, Hoogvliet, Pernis, Katendrecht, Vreewijk, Lombardijen, Beverwaard en Hillesluis. Ook in omliggende plaatsen zoals Barendrecht en Rhoon/Poortugaal kun je informeren naar de mogelijkheden. Neem gerust contact op om te bespreken of ik in jullie woonplaats beschikbaar ben.",
   },
   {
-    q: "Hoe snel ben je bij mij in Rotterdam-Zuid?",
-    a: "Vanuit Hellevoetsluis ben ik doorgaans binnen 30 tot 45 minuten bij je aan huis, afhankelijk van je exacte locatie en het tijdstip. Ik plan de kraamzorg flexibel in, zodat ik er ben wanneer jij me nodig hebt — ook 's nachts als dat nodig is.",
+    q: "Hoe snel kun je bij mij in Rotterdam-Zuid zijn?",
+    a: "Dat hangt af van jullie exacte woonplaats, het moment en mijn planning. Daarom bespreken we vooraf de praktische afspraken rondom de kraamzorg. Neem bij een bevalling zo snel mogelijk telefonisch contact met mij op, zodat we kunnen afstemmen wanneer de zorg thuis kan starten.",
   },
   {
     q: "Begeleid je ook thuisbevallingen in Rotterdam-Zuid?",
-    a: "Ja, bij een thuisbevalling in overleg met je verloskundige ben ik vanaf het moment van de bevalling aanwezig om direct over te nemen in de kraamzorg. Bij een poliklinische bevalling in het ziekenhuis kom ik je thuis opvangen zodra jullie naar huis mogen.",
+    a: "Ook bij een geplande thuisbevalling kunnen we vooraf bespreken hoe de kraamzorg wordt afgestemd met jullie verloskundige. De verloskundige begeleidt de bevalling; de kraamzorg sluit aan volgens de gemaakte afspraken en de situatie op dat moment.",
   },
   {
-    q: "Werk je samen met verloskundigen in Rotterdam-Zuid?",
-    a: "Ja, ik werk samen met verloskundigen uit Rotterdam-Zuid en de wijde omgeving. Bij vragen of twijfel over het herstel of de baby schakel ik indien nodig direct met je verloskundige — dat geeft rust en zekerheid.",
+    q: "Is kraamzorg na een ziekenhuisbevalling ook mogelijk?",
+    a: "Ja, ook na een ziekenhuisbevalling kan de kraamzorg thuis worden voortgezet. Dat geldt bijvoorbeeld wanneer jullie na een bevalling in het Maasstad Ziekenhuis, het Ikazia Ziekenhuis of het Erasmus MC naar huis mogen. Neem vooraf contact op om jullie wensen en de mogelijkheden te bespreken.",
   },
   {
     q: "Hoe vraag ik kraamzorg aan in Rotterdam-Zuid?",
-    a: "Via het aanmeldformulier op deze website, telefonisch op 06-10890534 of per WhatsApp. Bij voorkeur zodra je weet dat je zwanger bent, zo ben je verzekerd van een plek wanneer je die nodig hebt.",
+    a: "Je kunt contact opnemen via het aanmeldformulier op deze website, telefonisch via 06 - 10 89 05 34 of per WhatsApp. Het is verstandig om je tijdens de zwangerschap tijdig aan te melden. Dan kunnen we jullie wensen bespreken en kijken naar de mogelijkheden en beschikbaarheid.",
   },
 ];
 
@@ -106,34 +108,11 @@ const jsonLd = {
         "Persoonlijke kraamzorg in Rotterdam-Zuid van Cindy, met deskundige begeleiding en praktische ondersteuning tijdens de kraamtijd.",
       inLanguage: "nl-NL",
       about: {
-        "@id": `${pageUrl}#business`,
+        "@id": BUSINESS_ID,
       },
       breadcrumb: {
         "@id": `${pageUrl}#breadcrumb`,
       },
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": `${pageUrl}#business`,
-      name: "Cindy's Kraamzorg",
-      telephone: "+31610890534",
-      url: "https://cindyskraamzorg.nl/",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Struytse Hoeck 106",
-        postalCode: "3224 HB",
-        addressLocality: "Hellevoetsluis",
-        addressCountry: "NL",
-      },
-      areaServed: [
-        { "@type": "Place", name: "Rotterdam-Zuid" },
-        { "@type": "Place", name: "Charlois" },
-        { "@type": "Place", name: "Feijenoord" },
-        { "@type": "Place", name: "IJsselmonde" },
-        { "@type": "Place", name: "Hoogvliet" },
-        { "@type": "Place", name: "Pernis" },
-      ],
-      serviceType: "Kraamzorg",
     },
     {
       "@type": "BreadcrumbList",
@@ -143,7 +122,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://cindyskraamzorg.nl/",
+          item: SITE_URL,
         },
         {
           "@type": "ListItem",
@@ -168,6 +147,8 @@ const jsonLd = {
   ],
 };
 
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
 export default function Page() {
   return (
     <>
@@ -175,7 +156,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: jsonLdString,
         }}
       />
 
@@ -233,22 +214,28 @@ export default function Page() {
 
               <p>
                 Rotterdam-Zuid is een groot gebied met veel verschillende
-                wijken en buurten. Of je nu woont in <strong>Charlois,
-                Feijenoord, IJsselmonde, Hoogvliet, Pernis, Katendrecht,
-                Vreewijk, Lombardijen, Beverwaard</strong> of een andere wijk
-                aan de zuidkant van de Maas — ik kom bij jullie thuis. Ik neem
-                de tijd om jullie wensen te leren kennen en stem mijn
-                begeleiding af op wat jullie als gezin nodig hebben.
+                wijken en buurten. Of je nu woont in{" "}
+                <strong>
+                  Charlois, Feijenoord, IJsselmonde, Hoogvliet, Pernis,
+                  Katendrecht, Vreewijk, Lombardijen of Beverwaard
+                </strong>{" "}
+                of een andere wijk aan de zuidkant van de Maas: neem gerust
+                contact op om de mogelijkheden voor kraamzorg bij jullie thuis
+                te bespreken. Ik neem de tijd om jullie wensen te leren kennen
+                en stem mijn begeleiding af op wat jullie als gezin nodig
+                hebben.
               </p>
 
               <p>
                 Of je nu thuis bevalt of na een ziekenhuisbevalling naar huis
-                gaat, ik zorg voor een rustige overgang naar de kraamperiode
-                thuis. Ik werk samen met verloskundigen uit de regio en met de
-                ziekenhuizen in Rotterdam — waaronder het <strong>Maasstad
-                Ziekenhuis</strong>, <strong>Ikazia Ziekenhuis</strong> en het
-                <strong> Erasmus MC</strong>. Wanneer jullie naar huis mogen,
-                kan de kraamzorg thuis in Rotterdam-Zuid worden voortgezet.
+                gaat, de kraamperiode thuis vraagt om persoonlijke aandacht en
+                goede begeleiding. Ook na een bevalling in een Rotterdams
+                ziekenhuis, zoals het{" "}
+                <strong>Maasstad Ziekenhuis</strong>,{" "}
+                <strong>Ikazia Ziekenhuis</strong> of het{" "}
+                <strong>Erasmus MC</strong>, kan de kraamzorg thuis worden
+                voortgezet wanneer jullie naar huis mogen. De praktische
+                afspraken stemmen we vooraf met elkaar af.
               </p>
 
               <p>
@@ -278,10 +265,12 @@ export default function Page() {
               <h3 className="h-serif mb-4 text-xl">
                 Wijken in Rotterdam-Zuid waar ik kom
               </h3>
+
               <p className="mb-5 text-sm leading-relaxed text-ink/70">
-                Van oost naar west, en van noord naar zuid — ik kom bij gezinnen
-                thuis in alle wijken van Rotterdam-Zuid:
+                In verschillende wijken aan de zuidkant van Rotterdam kun je
+                informeren naar de mogelijkheden voor persoonlijke kraamzorg:
               </p>
+
               <div className="flex flex-wrap gap-2">
                 {wijken.map((wijk) => (
                   <span
@@ -292,9 +281,11 @@ export default function Page() {
                   </span>
                 ))}
               </div>
+
               <p className="mt-5 text-sm leading-relaxed text-ink/70">
                 Woon je in een wijk die er niet bij staat, maar wel in
-                Rotterdam-Zuid? Neem gerust contact op — ik kom vrijwel overal.
+                Rotterdam-Zuid of omgeving? Neem gerust contact op om te
+                bespreken of kraamzorg op jullie adres mogelijk is.
               </p>
             </div>
           </div>

@@ -8,8 +8,14 @@ const partners = [
 ];
 
 const samenwerkingen = [
-  { name: "Verloskundigen aan de Schie", href: "https://verloskundigcentrumrotterdam.nl/" },
-  { name: "Marley's Kraamzorg", href: "https://www.marleyskraamzorg.nl/" },
+  {
+    name: "Verloskundigen aan de Schie",
+    href: "https://verloskundigcentrumrotterdam.nl/",
+  },
+  {
+    name: "Marley's Kraamzorg",
+    href: "https://www.marleyskraamzorg.nl/",
+  },
 ];
 
 const nav = [
@@ -45,15 +51,17 @@ export default function Footer() {
             height={106}
             className="mb-4 h-20 w-auto rounded-xl bg-white p-2"
           />
+
           <p className="text-sm leading-relaxed">
             Persoonlijke, liefdevolle kraamzorg aan huis in Hellevoetsluis en
-            omgeving. Al ruim 23 jaar ervaring.
+            omgeving. Met meer dan 22 jaar ervaring als kraamverzorgende.
           </p>
         </div>
 
         {/* ============ BLOK 2: Snel naar + Werkgebieden ============ */}
         <div>
           <h3 className="mb-4 font-serif text-lg text-blush">Snel naar</h3>
+
           <ul className="mb-6 space-y-2 text-sm">
             {nav.map((n) => (
               <li key={n.href}>
@@ -65,6 +73,7 @@ export default function Footer() {
           </ul>
 
           <h3 className="mb-4 font-serif text-lg text-blush">Werkgebieden</h3>
+
           <ul className="space-y-2 text-sm">
             {werkgebieden.map((w) => (
               <li key={w.label}>
@@ -79,6 +88,7 @@ export default function Footer() {
         {/* ============ BLOK 3: Erkend door + Samenwerking met ============ */}
         <div>
           <h3 className="mb-4 font-serif text-lg text-blush">Erkend door</h3>
+
           <ul className="mb-6 space-y-2 text-sm">
             {partners.map((p) => (
               <li key={p.name}>
@@ -97,6 +107,7 @@ export default function Footer() {
           <h3 className="mb-4 font-serif text-lg text-blush">
             Samenwerking met
           </h3>
+
           <ul className="space-y-2 text-sm">
             {samenwerkingen.map((p) => (
               <li key={p.name}>
@@ -116,17 +127,18 @@ export default function Footer() {
         {/* ============ BLOK 4: Contact ============ */}
         <div>
           <h3 className="mb-4 font-serif text-lg text-blush">Contact</h3>
-          <address className="space-y-2 text-sm not-italic">
-            <p>
-              Struytse Hoeck 106
-              <br />
-              3224 HB Hellevoetsluis
+
+          <address className="space-y-3 text-sm not-italic">
+            <p className="leading-relaxed">
+              Persoonlijke kraamzorg aan huis in Hellevoetsluis en omgeving.
             </p>
+
             <p>
               <a href="tel:+31610890534" className="hover:text-blush">
                 06 - 10 89 05 34
               </a>
             </p>
+
             <p>
               <a
                 href="mailto:info@cindyskraamzorg.nl"
@@ -145,14 +157,16 @@ export default function Footer() {
           <p>
             © <Year /> Cindy&apos;s Kraamzorg – Alle rechten voorbehouden
           </p>
+
           <p>KvK 93392230 · KCKZ-nr. 210125</p>
+
           <p className="text-cream/50">
             Webdesign door{" "}
             <a
               href="https://www.webboostpartner.nl/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-cream transition-colors"
+              className="underline transition-colors hover:text-cream"
             >
               Webboostpartner
             </a>

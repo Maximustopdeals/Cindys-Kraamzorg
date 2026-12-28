@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -20,17 +21,23 @@ const inter = Inter({
 });
 
 const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+
 const GTM_ID = "GTM-WB3H7L6W";
 const GSC_VERIFICATION = "bZMH29-zUkxhgUpckwCuQda3KhoctoXtn7l2ZJaJNN8";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+
   title: {
-    default: "Cindy's Kraamzorg | Persoonlijke kraamzorg in Hellevoetsluis & Zuid-Holland",
+    default:
+      "Cindy's Kraamzorg | Persoonlijke kraamzorg in Hellevoetsluis & Zuid-Holland",
     template: "%s | Cindy's Kraamzorg",
   },
+
   description:
-    "Cindy's Kraamzorg biedt liefdevolle, professionele kraamzorg aan huis in Hellevoetsluis, Brielle, Oostvoorne en Spijkenisse. Al 22 jaar ervaring, erkend door KCKZ. Vraag vandaag nog je kraamzorg aan.",
+    "Cindy's Kraamzorg biedt liefdevolle, professionele kraamzorg aan huis in Hellevoetsluis, Brielle, Oostvoorne en Spijkenisse. Met meer dan 22 jaar ervaring als kraamverzorgende en erkend door KCKZ. Vraag vandaag nog je kraamzorg aan.",
+
   keywords: [
     "kraamzorg Hellevoetsluis",
     "kraamverzorgende Hellevoetsluis",
@@ -42,33 +49,42 @@ export const metadata: Metadata = {
     "kraamweek",
     "borstvoedingsadvies",
   ],
+
   verification: {
     google: GSC_VERIFICATION,
   },
+
   openGraph: {
     type: "website",
     locale: "nl_NL",
     url: SITE_URL,
     siteName: "Cindy's Kraamzorg",
-    title: "Cindy's Kraamzorg | Persoonlijke kraamzorg in Hellevoetsluis",
+    title:
+      "Cindy's Kraamzorg | Persoonlijke kraamzorg in Hellevoetsluis",
     description:
-      "Liefdevolle, professionele kraamzorg aan huis. Al 22 jaar ervaring, erkend door KCKZ.",
+      "Liefdevolle, professionele kraamzorg aan huis. Met meer dan 22 jaar ervaring als kraamverzorgende en erkend door KCKZ.",
     images: [
       {
-        url: "/images/hero-home.jpg",
-        width: 1920,
-        height: 1280,
-        alt: "Pasgeboren baby bij Cindy's Kraamzorg in Hellevoetsluis",
+        url: "/images/cindy-hero.webp",
+        alt: "Cindy's Kraamzorg – persoonlijke kraamzorg aan huis",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Cindy's Kraamzorg | Persoonlijke kraamzorg in Hellevoetsluis",
+    title:
+      "Cindy's Kraamzorg | Persoonlijke kraamzorg in Hellevoetsluis",
     description:
-      "Liefdevolle, professionele kraamzorg aan huis. Al 22 jaar ervaring, erkend door KCKZ.",
-    images: ["/images/hero-home.jpg"],
+      "Liefdevolle, professionele kraamzorg aan huis. Met meer dan 22 jaar ervaring als kraamverzorgende en erkend door KCKZ.",
+    images: [
+      {
+        url: "/images/cindy-hero.webp",
+        alt: "Cindy's Kraamzorg – persoonlijke kraamzorg aan huis",
+      },
+    ],
   },
+
   robots: {
     index: true,
     follow: true,
@@ -79,62 +95,76 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+
   alternates: {
     canonical: SITE_URL,
   },
+
   icons: {
     icon: "/icon.png",
     apple: "/apple-icon.png",
   },
 };
 
-const localBusinessJsonLd = {
+const businessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  "@id": SITE_URL,
+  "@type": "Organization",
+  "@id": BUSINESS_ID,
   name: "Cindy's Kraamzorg",
   url: SITE_URL,
   logo: `${SITE_URL}/images/logo.png`,
-  image: `${SITE_URL}/images/hero-home.jpg`,
+  image: `${SITE_URL}/images/cindy-hero.webp`,
   description:
-    "Persoonlijke, liefdevolle kraamzorg aan huis in Hellevoetsluis en omgeving. Al 22 jaar ervaring, erkend door KCKZ.",
+    "Cindy's Kraamzorg biedt persoonlijke en liefdevolle kraamzorg aan huis in Hellevoetsluis en omgeving. Met meer dan 22 jaar ervaring als kraamverzorgende en erkend door KCKZ.",
   telephone: "+31610890534",
   email: "info@cindyskraamzorg.nl",
-  priceRange: "€€",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Struytse Hoeck 106",
-    postalCode: "3224 HB",
-    addressLocality: "Hellevoetsluis",
-    addressRegion: "Zuid-Holland",
-    addressCountry: "NL",
+  identifier: {
+    "@type": "PropertyValue",
+    name: "KvK-nummer",
+    value: "93392230",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 51.8456, longitude: 4.1345 },
-  areaServed: [
-    { "@type": "City", name: "Hellevoetsluis" },
-    { "@type": "City", name: "Brielle" },
-    { "@type": "City", name: "Oostvoorne" },
-    { "@type": "City", name: "Spijkenisse" },
-  ],
   founder: {
     "@type": "Person",
     name: "Cindy Koppenaal Steeg",
     jobTitle: "Kraamverzorgende",
   },
-  hasCredential: "KCKZ gecertificeerd (nr. 210125)",
-  identifier: { "@type": "PropertyValue", name: "KvK-nummer", value: "93392230" },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: "00:00",
-    closes: "23:59",
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+31610890534",
+    email: "info@cindyskraamzorg.nl",
+    contactType: "customer service",
+    availableLanguage: "Dutch",
   },
-  sameAs: [],
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Hellevoetsluis",
+    },
+    {
+      "@type": "City",
+      name: "Brielle",
+    },
+    {
+      "@type": "City",
+      name: "Oostvoorne",
+    },
+    {
+      "@type": "City",
+      name: "Spijkenisse",
+    },
+  ],
 };
+
+const businessJsonLdString = JSON.stringify(businessJsonLd).replace(
+  /</g,
+  "\\u003c",
+);
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="nl" className={`${playfair.variable} ${inter.variable}`}>
       <body>
@@ -150,22 +180,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','${GTM_ID}');`,
           }}
         />
+
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
           />
         </noscript>
 
+        {/* Centrale bedrijfsidentiteit */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: businessJsonLdString,
+          }}
         />
 
         <Navbar />
+
         <main>{children}</main>
+
         <Footer />
         <WhatsAppButton />
         <BackToTop />

@@ -1,12 +1,26 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 
-const pageUrl = "https://cindyskraamzorg.nl/kraamzorg-brielle";
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const pageUrl = `${SITE_URL}/kraamzorg-brielle`;
 
 export const metadata: Metadata = {
   title: "Kraamzorg Brielle | Persoonlijke kraamzorg van Cindy",
   description:
-    "Persoonlijke kraamzorg in Brielle van Cindy. 22 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin. Vraag kraamzorg aan.",
+    "Persoonlijke kraamzorg in Brielle van Cindy. Met meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
+  openGraph: {
+    type: "website",
+    url: "https://cindyskraamzorg.nl/kraamzorg-brielle",
+    siteName: "Cindy's Kraamzorg",
+    locale: "nl_NL",
+    images: [
+      {
+        url: "https://cindyskraamzorg.nl/images/hero-brielle.jpg",
+        alt: "Persoonlijke kraamzorg in Brielle",
+      },
+    ],
+  },
   alternates: {
     canonical: pageUrl,
   },
@@ -49,41 +63,34 @@ const jsonLd = {
       description:
         "Persoonlijke kraamzorg in Brielle van Cindy, met deskundige begeleiding en praktische ondersteuning tijdens de kraamtijd.",
       about: {
-        "@id": `${pageUrl}#business`,
+        "@id": BUSINESS_ID,
       },
       breadcrumb: {
         "@id": `${pageUrl}#breadcrumb`,
       },
     },
     {
-      "@type": "LocalBusiness",
-      "@id": `${pageUrl}#business`,
-      name: "Cindy's Kraamzorg",
-      telephone: "+31610890534",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Struytse Hoeck 106",
-        postalCode: "3224 HB",
-        addressLocality: "Hellevoetsluis",
-        addressCountry: "NL",
-      },
-      areaServed: [
-        { "@type": "City", name: "Brielle" },
-        { "@type": "Place", name: "Vierpolders" },
-        { "@type": "Place", name: "Zwartewaal" },
-      ],
-      serviceType: "Kraamzorg",
-    },
-    {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://cindyskraamzorg.nl/" },
-        { "@type": "ListItem", position: 2, name: "Kraamzorg Brielle", item: pageUrl },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Kraamzorg Brielle",
+          item: pageUrl,
+        },
       ],
     },
   ],
 };
+
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
 export default function Page() {
   return (
@@ -92,7 +99,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd),
+          __html: jsonLdString,
         }}
       />
 

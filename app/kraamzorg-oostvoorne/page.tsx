@@ -1,29 +1,29 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 
-const pageUrl = "https://cindyskraamzorg.nl/kraamzorg-oostvoorne";
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const pageUrl = `${SITE_URL}/kraamzorg-oostvoorne`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cindyskraamzorg.nl"),
+  metadataBase: new URL(SITE_URL),
   title: "Kraamzorg Voorne aan Zee | Persoonlijke kraamzorg van Cindy",
   description:
-    "Persoonlijke kraamzorg in Voorne aan Zee van Cindy. 23 jaar ervaring, erkend door KCKZ, beschikbaar in Oostvoorne, Rockanje, Tinte, Vierpolders en heel Voorne aan Zee.",
+    "Persoonlijke kraamzorg in Voorne aan Zee. Cindy biedt betrokken begeleiding met meer dan 22 jaar ervaring als kraamverzorgende. Erkend door KCKZ.",
   alternates: {
-    canonical: "/kraamzorg-oostvoorne",
+    canonical: pageUrl,
   },
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "/kraamzorg-oostvoorne",
+    url: pageUrl,
     siteName: "Cindy's Kraamzorg",
     title: "Kraamzorg Voorne aan Zee | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Voorne aan Zee van Cindy. 23 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
+      "Persoonlijke kraamzorg in Voorne aan Zee, met rust, aandacht en deskundige begeleiding. Meer dan 22 jaar ervaring als kraamverzorgende.",
     images: [
       {
-        url: "/images/og-voorne-aan-zee.jpg",
-        width: 1200,
-        height: 630,
+        url: "/images/hero-oostvoorne.jpg",
         alt: "Kraamzorg in Voorne aan Zee — Cindy's Kraamzorg",
       },
     ],
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kraamzorg Voorne aan Zee | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Voorne aan Zee van Cindy. 23 jaar ervaring, erkend door KCKZ.",
-    images: ["/images/og-voorne-aan-zee.jpg"],
+      "Persoonlijke kraamzorg in Voorne aan Zee. Meer dan 22 jaar ervaring als kraamverzorgende.",
+    images: ["/images/hero-oostvoorne.jpg"],
   },
   robots: {
     index: true,
@@ -59,24 +59,24 @@ const kernen = [
 ];
 
 const punten = [
-  "Kraamzorg in heel Voorne aan Zee",
-  "Ook beschikbaar in Rockanje, Tinte, Vierpolders en Zwartewaal",
-  "Eén vaste kraamverzorgende tijdens de kraamperiode",
+  "Kraamzorg in Voorne aan Zee, afhankelijk van beschikbaarheid",
+  "Mogelijkheden in Oostvoorne, Rockanje, Tinte en omliggende kernen",
+  "Meer dan 22 jaar ervaring als kraamverzorgende",
   "Persoonlijke begeleiding voor moeder, baby en gezin",
 ];
 
 const faqs = [
   {
     q: "In welke kernen van Voorne aan Zee werk je?",
-    a: "Ik bied kraamzorg in heel Voorne aan Zee: Oostvoorne, Rockanje, Tinte, Vierpolders, Zwartewaal, Nieuwenhoorn, Nieuw-Helvoet en Oudenhoorn. Vooraf bespreken we jullie wensen en maken we duidelijke afspraken over de kraamzorg.",
+    a: "Ik richt mij op gezinnen in Voorne aan Zee, waaronder Oostvoorne, Rockanje, Tinte, Vierpolders, Zwartewaal, Nieuwenhoorn, Nieuw-Helvoet en Oudenhoorn. Neem gerust contact op om te bespreken of ik tijdens jullie kraamperiode beschikbaar ben. De mogelijkheden hangen af van de planning en de zorgvraag.",
   },
   {
     q: "Kun je kraamzorg bieden na een bevalling in Rotterdam?",
-    a: "Ja. Wanneer je bijvoorbeeld in het Maasstad Ziekenhuis in Rotterdam bevalt en daarna naar huis mag, kan de kraamzorg bij jullie thuis in Voorne aan Zee worden voortgezet.",
+    a: "Na een bevalling in een Rotterdams ziekenhuis kan kraamzorg thuis in Voorne aan Zee mogelijk zijn zodra jullie naar huis mogen. Neem vooraf contact op om jullie situatie, de verwachte periode en de beschikbaarheid te bespreken.",
   },
   {
     q: "Wat als ik in het ziekenhuis in Spijkenisse beval?",
-    a: "Ook dat is mogelijk. Na de bevalling stemmen we af wanneer jullie naar huis mogen en wanneer de kraamzorg thuis kan starten. Zo sluit de zorg goed aan op jullie situatie.",
+    a: "Ook na een ziekenhuisbevalling in Spijkenisse kunnen we bespreken of kraamzorg thuis in Voorne aan Zee mogelijk is. De start en invulling van de zorg stemmen we af op het ontslagmoment, jullie situatie en de beschikbaarheid.",
   },
   {
     q: "Is er ook aandacht voor mijn partner en oudere kinderen?",
@@ -100,36 +100,11 @@ const jsonLd = {
         "Persoonlijke kraamzorg in Voorne aan Zee van Cindy, met deskundige begeleiding en praktische ondersteuning tijdens de kraamtijd.",
       inLanguage: "nl-NL",
       about: {
-        "@id": `${pageUrl}#business`,
+        "@id": BUSINESS_ID,
       },
       breadcrumb: {
         "@id": `${pageUrl}#breadcrumb`,
       },
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": `${pageUrl}#business`,
-      name: "Cindy's Kraamzorg",
-      telephone: "+31610890534",
-      url: "https://cindyskraamzorg.nl/",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Struytse Hoeck 106",
-        postalCode: "3224 HB",
-        addressLocality: "Hellevoetsluis",
-        addressCountry: "NL",
-      },
-      areaServed: [
-        { "@type": "Place", name: "Oostvoorne" },
-        { "@type": "Place", name: "Rockanje" },
-        { "@type": "Place", name: "Tinte" },
-        { "@type": "Place", name: "Vierpolders" },
-        { "@type": "Place", name: "Zwartewaal" },
-        { "@type": "Place", name: "Nieuwenhoorn" },
-        { "@type": "Place", name: "Nieuw-Helvoet" },
-        { "@type": "Place", name: "Oudenhoorn" },
-      ],
-      serviceType: "Kraamzorg",
     },
     {
       "@type": "BreadcrumbList",
@@ -139,7 +114,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://cindyskraamzorg.nl/",
+          item: `${SITE_URL}/`,
         },
         {
           "@type": "ListItem",
@@ -164,14 +139,15 @@ const jsonLd = {
   ],
 };
 
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
 export default function Page() {
   return (
     <>
-      {/* Structured data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: jsonLdString,
         }}
       />
 
@@ -197,7 +173,7 @@ export default function Page() {
             </div>
 
             <p className="text-lg leading-relaxed text-ink/80 sm:text-xl">
-              Persoonlijke kraamzorg in Oostvoorne, Rockanje, Tinte en alle
+              Persoonlijke kraamzorg in Oostvoorne, Rockanje, Tinte en de
               andere kernen van Voorne aan Zee. Met rust, aandacht en
               deskundige begeleiding tijdens de eerste bijzondere dagen met
               jullie baby.
@@ -230,28 +206,31 @@ export default function Page() {
               </p>
 
               <p>
-                Als zelfstandig kraamverzorgende kom ik bij jullie thuis in
-                alle kernen van Voorne aan Zee: <strong>Oostvoorne,
-                Rockanje, Tinte, Vierpolders, Zwartewaal, Nieuwenhoorn,
-                Nieuw-Helvoet en Oudenhoorn</strong>. Ik neem de tijd om jullie
-                situatie en wensen te leren kennen, zodat de begeleiding
-                aansluit bij wat jullie nodig hebben.
+                Als zelfstandig kraamverzorgende richt ik mij op gezinnen in
+                de verschillende kernen van Voorne aan Zee:{" "}
+                <strong>
+                  Oostvoorne, Rockanje, Tinte, Vierpolders, Zwartewaal,
+                  Nieuwenhoorn, Nieuw-Helvoet en Oudenhoorn
+                </strong>
+                . Ik neem de tijd om jullie situatie en wensen te leren kennen,
+                zodat de begeleiding aansluit bij wat jullie nodig hebben.
+                Neem contact op om de mogelijkheden en beschikbaarheid voor
+                jullie woonplaats te bespreken.
               </p>
 
               <p>
-                Of je nu thuis bevalt of na een ziekenhuisbevalling naar huis
-                gaat, ik zorg voor een rustige overgang naar de kraamperiode
-                thuis. Het Maasstad Ziekenhuis in Rotterdam biedt bijvoorbeeld
-                de mogelijkheid om zonder medische indicatie te bevallen met
-                de eigen verloskundige en een persoonlijke kraamverzorgende.
-                Wanneer jullie daarna naar huis mogen, kan de kraamzorg thuis
-                in Voorne aan Zee worden voortgezet.
+                Met meer dan 22 jaar ervaring als kraamverzorgende bied ik
+                persoonlijke ondersteuning en praktische begeleiding. Of je
+                nu thuis bevalt of na een ziekenhuisbevalling naar huis gaat,
+                we bespreken vooraf hoe de kraamzorg op jullie situatie kan
+                aansluiten. Zo werken we samen aan een fijne en vertrouwde
+                start voor ouders en kind.
               </p>
 
               <p>
-                Voor de bevalling maken we graag kennis. Zo weet je wie er
-                straks bij jullie thuis komt en kunnen we vooraf bespreken wat
-                jullie belangrijk vinden tijdens de kraamperiode.
+                Voor de bevalling maken we graag kennis. Zo weet je wie je
+                mogelijk tijdens de kraamperiode begeleidt en kunnen we
+                vooraf bespreken wat jullie belangrijk vinden.
               </p>
             </div>
 
@@ -273,12 +252,13 @@ export default function Page() {
             {/* Kernen-overzicht */}
             <div className="mt-12 rounded-2xl bg-cream p-6 sm:p-8">
               <h3 className="h-serif mb-4 text-xl">
-                Alle kernen van Voorne aan Zee
+                Kernen van Voorne aan Zee
               </h3>
               <p className="mb-5 text-sm leading-relaxed text-ink/70">
                 De gemeente Voorne aan Zee is per 1 januari 2023 ontstaan uit
-                de fusie van Brielle, Hellevoetsluis en Westvoorne. Ik kom bij
-                gezinnen thuis in alle onderstaande kernen:
+                de fusie van Brielle, Hellevoetsluis en Westvoorne. Hieronder
+                staan verschillende kernen in de gemeente. Informeer gerust
+                naar de mogelijkheden voor jullie woonplaats.
               </p>
               <div className="flex flex-wrap gap-2">
                 {kernen.map((kern) => (
@@ -335,7 +315,7 @@ export default function Page() {
       <CtaBand
         eyebrow="Woon je in Voorne aan Zee?"
         title="Vraag persoonlijke kraamzorg aan"
-        description="Neem telefonisch of via WhatsApp contact op met Cindy en bespreek jullie wensen voor de kraamperiode."
+        description="Neem telefonisch of via WhatsApp contact op met Cindy en bespreek jullie wensen en de mogelijkheden voor de kraamperiode."
       />
     </>
   );

@@ -4,6 +4,7 @@ import { Resend } from "resend";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const SITE_URL = "https://cindyskraamzorg.nl";
 const FROM_EMAIL = "Cindy's Kraamzorg <info@cindyskraamzorg.nl>";
 const TO_EMAIL = "info@cindyskraamzorg.nl";
 
@@ -102,12 +103,15 @@ function parseContactData(body: unknown): ContactData | null {
 
 function validateContactData(data: ContactData): string | null {
   if (!data.naam) return "Vul uw naam in.";
+
   if (!data.email || !isValidEmail(data.email)) {
     return "Vul een geldig e-mailadres in.";
   }
+
   if (!data.postcode_woonplaats) {
     return "Vul uw postcode en woonplaats in.";
   }
+
   if (
     !bevallingOpties.includes(
       data.bevalling as (typeof bevallingOpties)[number],
@@ -115,9 +119,11 @@ function validateContactData(data: ContactData): string | null {
   ) {
     return "Selecteer een geldige bevallingsoptie.";
   }
+
   if (!isValidDate(data.baby_verwacht_op)) {
     return "Vul een geldige uitgerekende datum in.";
   }
+
   if (
     data.hoe_gevonden &&
     !gevondenOpties.includes(
@@ -188,7 +194,7 @@ function emailShell(content: string, preheader: string): string {
                       Hellevoetsluis · Brielle · Oostvoorne · Spijkenisse
                     </p>
                     <p style="margin:10px 0 0;font-size:12px;line-height:1.8;">
-                      <a href="https://www.cindyskraamzorg.nl/" style="color:#A9713F;text-decoration:underline;">www.cindyskraamzorg.nl</a>
+                      <a href="${SITE_URL}/" style="color:#A9713F;text-decoration:underline;">cindyskraamzorg.nl</a>
                       &nbsp;·&nbsp;
                       <a href="mailto:info@cindyskraamzorg.nl" style="color:#A9713F;text-decoration:underline;">info@cindyskraamzorg.nl</a>
                     </p>
@@ -206,7 +212,10 @@ function emailShell(content: string, preheader: string): string {
   `;
 }
 
-function createAdminEmail(data: ContactData): { html: string; text: string } {
+function createAdminEmail(data: ContactData): {
+  html: string;
+  text: string;
+} {
   const rows = [
     ["Naam", data.naam],
     ["E-mailadres", data.email],
@@ -220,7 +229,9 @@ function createAdminEmail(data: ContactData): { html: string; text: string } {
     ["Bericht", data.bericht],
   ] as const;
 
-  const htmlRows = rows.map(([label, value]) => emailRow(label, value)).join("");
+  const htmlRows = rows
+    .map(([label, value]) => emailRow(label, value))
+    .join("");
 
   const html = emailShell(
     `
@@ -312,7 +323,7 @@ function createConfirmationEmail(data: ContactData): {
     "Hartelijke groet,",
     "Cindy",
     "Cindy's Kraamzorg",
-    "https://www.cindyskraamzorg.nl/",
+    `${SITE_URL}/`,
   ].join("\n");
 
   return { html, text };
@@ -323,9 +334,15 @@ export async function POST(request: Request) {
     const apiKey = process.env.RESEND_API_KEY?.trim();
 
     if (!apiKey || !apiKey.startsWith("re_") || /\s/.test(apiKey)) {
-      console.error("CONTACT API: RESEND_API_KEY ontbreekt of heeft een ongeldig formaat.");
+      console.error(
+        "CONTACT API: RESEND_API_KEY ontbreekt of heeft een ongeldig formaat.",
+      );
+
       return NextResponse.json(
-        { success: false, message: "De e-mailservice is tijdelijk niet beschikbaar." },
+        {
+          success: false,
+          message: "De e-mailservice is tijdelijk niet beschikbaar.",
+        },
         { status: 503 },
       );
     }
@@ -404,15 +421,21 @@ export async function POST(request: Request) {
       });
 
       if (confirmationResult.error) {
-        console.error("CONTACT API: bevestigingsmail kon niet worden verstuurd.", {
-          name: confirmationResult.error.name,
-          statusCode: confirmationResult.error.statusCode,
-        });
+        console.error(
+          "CONTACT API: bevestigingsmail kon niet worden verstuurd.",
+          {
+            name: confirmationResult.error.name,
+            statusCode: confirmationResult.error.statusCode,
+          },
+        );
       }
     } catch (error) {
-      console.error("CONTACT API: onverwachte fout bij bevestigingsmail.", {
-        name: error instanceof Error ? error.name : "UnknownError",
-      });
+      console.error(
+        "CONTACT API: onverwachte fout bij bevestigingsmail.",
+        {
+          name: error instanceof Error ? error.name : "UnknownError",
+        },
+      );
     }
 
     return NextResponse.json({ success: true });

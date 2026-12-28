@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 
-const pageUrl = "https://cindyskraamzorg.nl/kraamzorg-rhoon-poortugaal";
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const pageUrl = `${SITE_URL}/kraamzorg-rhoon-poortugaal`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cindyskraamzorg.nl"),
+  metadataBase: new URL(SITE_URL),
   title: "Kraamzorg Rhoon & Poortugaal | Persoonlijke kraamzorg van Cindy",
   description:
-    "Persoonlijke kraamzorg in Rhoon en Poortugaal van Cindy. 23 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin. Vraag kraamzorg aan.",
+    "Persoonlijke kraamzorg in Rhoon en Poortugaal. Cindy biedt betrokken begeleiding met meer dan 22 jaar ervaring als kraamverzorgende. Erkend door KCKZ.",
   alternates: {
-    canonical: "/kraamzorg-rhoon-poortugaal",
+    canonical: pageUrl,
   },
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "/kraamzorg-rhoon-poortugaal",
+    url: pageUrl,
     siteName: "Cindy's Kraamzorg",
     title: "Kraamzorg Rhoon & Poortugaal | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Rhoon en Poortugaal van Cindy. 23 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
+      "Persoonlijke kraamzorg in Rhoon en Poortugaal, met rust, aandacht en deskundige begeleiding. Meer dan 22 jaar ervaring als kraamverzorgende.",
     images: [
       {
-        url: "/images/og-rhoon-poortugaal.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Kraamzorg in Rhoon en Poortugaal — Cindy's Kraamzorg",
+        url: "/images/cindy-hero.webp",
+        alt: "Cindy's Kraamzorg — persoonlijke kraamzorg",
       },
     ],
   },
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kraamzorg Rhoon & Poortugaal | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Rhoon en Poortugaal van Cindy. 23 jaar ervaring, erkend door KCKZ.",
-    images: ["/images/og-rhoon-poortugaal.jpg"],
+      "Persoonlijke kraamzorg in Rhoon en Poortugaal. Meer dan 22 jaar ervaring als kraamverzorgende.",
+    images: ["/images/cindy-hero.webp"],
   },
   robots: {
     index: true,
@@ -48,32 +48,32 @@ export const metadata: Metadata = {
 };
 
 const punten = [
-  "Kraamzorg in Rhoon, Poortugaal en directe omgeving",
-  "Korte lijnen met verloskundigen uit de regio Albrandswaard",
-  "Ook begeleiding na een bevalling in het ziekenhuis in Rotterdam",
-  "Erkend door KCKZ en volledig vergoed uit het basispakket",
+  "Persoonlijke kraamzorg in Rhoon, Poortugaal en omgeving, afhankelijk van beschikbaarheid",
+  "Meer dan 22 jaar ervaring als kraamverzorgende",
+  "Afstemming van de kraamzorg op jullie wensen en de situatie",
+  "Erkend door KCKZ",
 ];
 
 const faqs = [
   {
     q: "In welke wijken van Rhoon en Poortugaal werk je?",
-    a: "Ik bied kraamzorg in heel Rhoon en Poortugaal en de directe omgeving. Of je nu woont in het centrum van Rhoon, in de nieuwbouwwijken, of in Poortugaal-Noord — ik kom bij je thuis. Vooraf bespreken we jullie wensen en maken we duidelijke afspraken.",
+    a: "Ik richt mij op gezinnen in Rhoon, Poortugaal en de omgeving van Albrandswaard. Of je nu in het centrum van Rhoon woont, in een nieuwbouwwijk of in Poortugaal-Noord: neem gerust contact op om te bespreken of ik in jullie kraamperiode beschikbaar ben. De mogelijkheden hangen af van de planning en de zorgvraag.",
   },
   {
     q: "Hoe snel ben je bij mij in Rhoon of Poortugaal?",
-    a: "Vanuit Hellevoetsluis ben ik doorgaans binnen 25 tot 35 minuten bij je aan huis. Ik plan de kraamzorg flexibel in, zodat ik er ben wanneer jij me nodig hebt — ook 's nachts als dat nodig is.",
+    a: "De reistijd vanuit mijn vertrekpunt is afhankelijk van de exacte locatie, de verkeerssituatie en het moment waarop de kraamzorg nodig is. Daarom doe ik geen vaste toezegging over een aankomsttijd. We bespreken vooraf de praktische afspraken en stemmen de zorg af op jullie situatie.",
   },
   {
     q: "Begeleid je ook thuisbevallingen in Rhoon en Poortugaal?",
-    a: "Ja, bij een thuisbevalling in overleg met je verloskundige ben ik vanaf het moment van de bevalling aanwezig om direct over te nemen in de kraamzorg. Bij een poliklinische bevalling in het ziekenhuis kom ik je thuis opvangen zodra jullie naar huis mogen.",
+    a: "Bij een thuisbevalling wordt de medische begeleiding verzorgd door de verloskundige. De inzet van de kraamzorg stemmen we vooraf met elkaar af, zodat duidelijk is welke ondersteuning tijdens en na de bevalling geregeld is. Na een ziekenhuisbevalling kunnen we bespreken of kraamzorg thuis mogelijk is zodra jullie naar huis mogen.",
   },
   {
     q: "Werk je samen met verloskundigen uit de regio?",
-    a: "Ja, ik werk samen met verloskundigen uit Albrandswaard en de wijde omgeving van Rotterdam. Bij vragen of twijfel over het herstel of de baby schakel ik indien nodig direct met je verloskundige — dat geeft rust en zekerheid.",
+    a: "Goede afstemming met jullie verloskundige is belangrijk voor een prettige kraamperiode. Waar nodig stem ik de praktische zorg en eventuele aandachtspunten af met de betrokken zorgverlener, met jullie als ouders als centraal aanspreekpunt.",
   },
   {
     q: "Hoe vraag ik kraamzorg aan in Rhoon of Poortugaal?",
-    a: "Via het aanmeldformulier op deze website, telefonisch op 06-10890534 of per WhatsApp. Bij voorkeur zodra je weet dat je zwanger bent, zo ben je verzekerd van een plek wanneer je die nodig hebt.",
+    a: "Je kunt contact opnemen via het aanmeldformulier op deze website, telefonisch via 06 - 10 89 05 34 of per WhatsApp. Het is verstandig om je tijdig aan te melden. Dan kunnen we jullie wensen, de verwachte periode en de beschikbaarheid bespreken. Een aanmelding is geen automatische garantie op een beschikbare plek.",
   },
 ];
 
@@ -89,31 +89,11 @@ const jsonLd = {
         "Persoonlijke kraamzorg in Rhoon en Poortugaal van Cindy, met deskundige begeleiding en praktische ondersteuning tijdens de kraamtijd.",
       inLanguage: "nl-NL",
       about: {
-        "@id": `${pageUrl}#business`,
+        "@id": BUSINESS_ID,
       },
       breadcrumb: {
         "@id": `${pageUrl}#breadcrumb`,
       },
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": `${pageUrl}#business`,
-      name: "Cindy's Kraamzorg",
-      telephone: "+31610890534",
-      url: "https://cindyskraamzorg.nl/",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Struytse Hoeck 106",
-        postalCode: "3224 HB",
-        addressLocality: "Hellevoetsluis",
-        addressCountry: "NL",
-      },
-      areaServed: [
-        { "@type": "Place", name: "Rhoon" },
-        { "@type": "Place", name: "Poortugaal" },
-        { "@type": "Place", name: "Albrandswaard" },
-      ],
-      serviceType: "Kraamzorg",
     },
     {
       "@type": "BreadcrumbList",
@@ -123,7 +103,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://cindyskraamzorg.nl/",
+          item: `${SITE_URL}/`,
         },
         {
           "@type": "ListItem",
@@ -148,14 +128,15 @@ const jsonLd = {
   ],
 };
 
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
 export default function Page() {
   return (
     <>
-      {/* Structured data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: jsonLdString,
         }}
       />
 
@@ -216,24 +197,25 @@ export default function Page() {
                 <strong> Albrandswaard</strong>, net onder Rotterdam. Een fijne
                 plek om een gezin te starten: rustig wonen, groen in de buurt,
                 en toch dichtbij de voorzieningen en ziekenhuizen van de stad.
-                Als zelfstandig kraamverzorgende kom ik bij jullie thuis in
-                beide kernen — of je nu in het oude dorp van Rhoon woont, in
-                een nieuwbouwwijk, of in Poortugaal-Noord.
+                Ik richt mij op gezinnen in beide kernen. Of je nu in het oude
+                dorp van Rhoon woont, in een nieuwbouwwijk of in
+                Poortugaal-Noord: neem gerust contact op om de mogelijkheden
+                voor jullie kraamperiode te bespreken.
               </p>
 
               <p>
-                Ik neem de tijd om jullie wensen te leren kennen en stem mijn
-                begeleiding af op wat jullie als gezin nodig hebben. Of je nu
-                thuis bevalt of na een ziekenhuisbevalling naar huis gaat, ik
-                zorg voor een rustige overgang naar de kraamperiode thuis. Zo
-                creëren we samen een fijne en vertrouwde start voor ouders en
-                kind.
+                Met meer dan 22 jaar ervaring als kraamverzorgende bied ik
+                persoonlijke ondersteuning en praktische begeleiding. Of je
+                nu thuis bevalt of na een ziekenhuisbevalling naar huis gaat,
+                we bespreken vooraf hoe de kraamzorg op jullie situatie kan
+                aansluiten. Zo werken we samen aan een fijne en vertrouwde
+                start voor ouders en kind.
               </p>
 
               <p>
                 Voor de bevalling maken we graag kennis. Zo weet je wie er
-                straks bij jullie thuis komt en kunnen we vooraf bespreken wat
-                jullie belangrijk vinden tijdens de kraamperiode.
+                mogelijk bij jullie thuis komt en kunnen we vooraf bespreken
+                wat jullie belangrijk vinden tijdens de kraamperiode.
               </p>
             </div>
 
@@ -258,8 +240,8 @@ export default function Page() {
                 Ook in de buurt van Rhoon en Poortugaal
               </h3>
               <p className="mb-5 text-sm leading-relaxed text-ink/70">
-                Naast Rhoon en Poortugaal bied ik kraamzorg in de bredere regio
-                rond Rotterdam-Zuid. Denk aan:
+                Naast Rhoon en Poortugaal kun je ook informeren naar
+                kraamzorg in de bredere regio rond Rotterdam-Zuid. Denk aan:
               </p>
               <div className="flex flex-wrap gap-2">
                 {[
@@ -279,8 +261,10 @@ export default function Page() {
                 ))}
               </div>
               <p className="mt-5 text-sm leading-relaxed text-ink/70">
-                Woon je niet in één van deze plaatsen? Neem gerust contact op
-                voor de mogelijkheden — in overleg is veel bespreekbaar.
+                Woon je in een van deze plaatsen of ergens anders in de regio?
+                Neem gerust contact op om te bespreken of kraamzorg op jullie
+                locatie mogelijk is. De mogelijkheden zijn afhankelijk van
+                de beschikbaarheid.
               </p>
             </div>
           </div>
@@ -327,7 +311,7 @@ export default function Page() {
       <CtaBand
         eyebrow="Woon je in Rhoon of Poortugaal?"
         title="Vraag persoonlijke kraamzorg aan"
-        description="Neem telefonisch of via WhatsApp contact op met Cindy en bespreek jullie wensen voor de kraamperiode."
+        description="Neem telefonisch of via WhatsApp contact op met Cindy en bespreek jullie wensen en de mogelijkheden voor de kraamperiode."
       />
     </>
   );

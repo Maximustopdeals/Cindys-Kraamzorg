@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 
-const pageUrl = "https://cindyskraamzorg.nl/kraamzorg-barendrecht";
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const pageUrl = `${SITE_URL}/kraamzorg-barendrecht`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cindyskraamzorg.nl"),
+  metadataBase: new URL(SITE_URL),
   title: "Kraamzorg Barendrecht | Persoonlijke kraamzorg van Cindy",
   description:
-    "Persoonlijke kraamzorg in Barendrecht van Cindy. 23 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin. Vraag kraamzorg aan.",
+    "Persoonlijke kraamzorg in Barendrecht van Cindy. Meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
   alternates: {
-    canonical: "/kraamzorg-barendrecht",
+    canonical: pageUrl,
   },
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "/kraamzorg-barendrecht",
+    url: pageUrl,
     siteName: "Cindy's Kraamzorg",
     title: "Kraamzorg Barendrecht | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Barendrecht van Cindy. 23 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
+      "Persoonlijke kraamzorg in Barendrecht van Cindy. Meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
     images: [
       {
-        url: "/images/og-barendrecht.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Kraamzorg in Barendrecht — Cindy's Kraamzorg",
+        url: "/images/cindy-hero.webp",
+        alt: "Cindy's Kraamzorg — persoonlijke kraamzorg",
       },
     ],
   },
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kraamzorg Barendrecht | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Barendrecht van Cindy. 23 jaar ervaring, erkend door KCKZ.",
-    images: ["/images/og-barendrecht.jpg"],
+      "Persoonlijke kraamzorg in Barendrecht. Meer dan 22 jaar ervaring als kraamverzorgende.",
+    images: ["/images/cindy-hero.webp"],
   },
   robots: {
     index: true,
@@ -48,32 +48,32 @@ export const metadata: Metadata = {
 };
 
 const punten = [
-  "Kraamzorg in Barendrecht en directe omgeving",
-  "Korte lijnen met verloskundigen uit de regio",
-  "Ook begeleiding na een bevalling in het ziekenhuis in Rotterdam",
-  "Erkend door KCKZ en volledig vergoed uit het basispakket",
+  "Kraamzorg in Barendrecht en omgeving, afhankelijk van beschikbaarheid",
+  "Persoonlijke afstemming van de zorg op jullie gezin",
+  "Ook mogelijkheden na een ziekenhuisbevalling",
+  "Erkend door KCKZ",
 ];
 
 const faqs = [
   {
     q: "In welke wijken van Barendrecht werk je?",
-    a: "Ik bied kraamzorg in heel Barendrecht: van de oude dorpskern tot de nieuwbouwwijken zoals Carnisselande en Waterkant. Of je nu in een appartement woont of in een eengezinswoning — ik kom bij je thuis. Vooraf bespreken we jullie wensen en maken we duidelijke afspraken.",
+    a: "Ik richt mij op Barendrecht en de verschillende wijken, waaronder de oude dorpskern en Carnisselande. Of kraamzorg op jullie adres mogelijk is, hangt af van de planning en beschikbaarheid. Neem gerust contact op om jullie situatie en wensen te bespreken.",
   },
   {
-    q: "Hoe snel ben je bij mij in Barendrecht?",
-    a: "Vanuit Hellevoetsluis ben ik doorgaans binnen 25 tot 35 minuten bij je aan huis. Ik plan de kraamzorg flexibel in, zodat ik er ben wanneer jij me nodig hebt — ook 's nachts als dat nodig is.",
+    q: "Hoe snel kun je bij mij in Barendrecht zijn?",
+    a: "De reistijd is afhankelijk van de locatie, het verkeer en de omstandigheden. Daarom doe ik geen vaste toezegging over een aankomsttijd. Tijdens het contact bespreken we de planning en maken we afspraken over de bereikbaarheid en de start van de kraamzorg.",
   },
   {
     q: "Begeleid je ook thuisbevallingen in Barendrecht?",
-    a: "Ja, bij een thuisbevalling in overleg met je verloskundige ben ik vanaf het moment van de bevalling aanwezig om direct over te nemen in de kraamzorg. Bij een poliklinische bevalling in het ziekenhuis kom ik je thuis opvangen zodra jullie naar huis mogen.",
+    a: "Bij een thuisbevalling is de verloskundige verantwoordelijk voor de medische begeleiding. De inzet van de kraamverzorgende stemmen we vooraf af met jullie en de betrokken zorgverleners. Zo is duidelijk welke ondersteuning tijdens en na de bevalling mogelijk is.",
   },
   {
     q: "Werk je samen met verloskundigen uit de regio?",
-    a: "Ja, ik werk samen met verloskundigen uit Barendrecht en de wijde omgeving van Rotterdam-Zuid. Bij vragen of twijfel over het herstel of de baby schakel ik indien nodig direct met je verloskundige — dat geeft rust en zekerheid.",
+    a: "Goede afstemming met de betrokken verloskundige is belangrijk. Tijdens de kraamperiode kunnen bijzonderheden over het herstel van moeder of de gezondheid van de baby, wanneer dat nodig is, met de verloskundige worden afgestemd.",
   },
   {
     q: "Hoe vraag ik kraamzorg aan in Barendrecht?",
-    a: "Via het aanmeldformulier op deze website, telefonisch op 06-10890534 of per WhatsApp. Bij voorkeur zodra je weet dat je zwanger bent, zo ben je verzekerd van een plek wanneer je die nodig hebt.",
+    a: "Neem telefonisch, via WhatsApp of via het contactformulier op deze website contact op. Het is verstandig om je tijdens de zwangerschap aan te melden, zodat we tijdig jullie wensen, de planning en de mogelijkheden kunnen bespreken.",
   },
 ];
 
@@ -89,30 +89,11 @@ const jsonLd = {
         "Persoonlijke kraamzorg in Barendrecht van Cindy, met deskundige begeleiding en praktische ondersteuning tijdens de kraamtijd.",
       inLanguage: "nl-NL",
       about: {
-        "@id": `${pageUrl}#business`,
+        "@id": BUSINESS_ID,
       },
       breadcrumb: {
         "@id": `${pageUrl}#breadcrumb`,
       },
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": `${pageUrl}#business`,
-      name: "Cindy's Kraamzorg",
-      telephone: "+31610890534",
-      url: "https://cindyskraamzorg.nl/",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Struytse Hoeck 106",
-        postalCode: "3224 HB",
-        addressLocality: "Hellevoetsluis",
-        addressCountry: "NL",
-      },
-      areaServed: [
-        { "@type": "City", name: "Barendrecht" },
-        { "@type": "Place", name: "Carnisselande" },
-      ],
-      serviceType: "Kraamzorg",
     },
     {
       "@type": "BreadcrumbList",
@@ -122,7 +103,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://cindyskraamzorg.nl/",
+          item: SITE_URL,
         },
         {
           "@type": "ListItem",
@@ -147,6 +128,8 @@ const jsonLd = {
   ],
 };
 
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
 export default function Page() {
   return (
     <>
@@ -154,7 +137,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: jsonLdString,
         }}
       />
 
@@ -215,26 +198,28 @@ export default function Page() {
                 ruim opgezet en toch dichtbij Rotterdam. Of je nu woont in de
                 oude dorpskern, in de nieuwbouwwijken van
                 <strong> Carnisselande</strong>, of aan de rand richting
-                Ridderkerk — ik kom bij jullie thuis. Ik neem de tijd om jullie
-                wensen te leren kennen en stem mijn begeleiding af op wat
-                jullie als gezin nodig hebben.
+                Ridderkerk: neem gerust contact op om de mogelijkheden voor
+                kraamzorg op jullie adres te bespreken. Ik neem de tijd om
+                jullie wensen te leren kennen en stem mijn begeleiding af op
+                wat jullie als gezin nodig hebben.
               </p>
 
               <p>
                 Of je nu thuis bevalt of na een ziekenhuisbevalling naar huis
-                gaat, ik zorg voor een rustige overgang naar de kraamperiode
-                thuis. Het Maasstad Ziekenhuis en het Ikazia Ziekenhuis in
-                Rotterdam bieden bijvoorbeeld de mogelijkheid om zonder
-                medische indicatie te bevallen met de eigen verloskundige en
-                een persoonlijke kraamverzorgende. Wanneer jullie daarna naar
-                huis mogen, kan de kraamzorg thuis in Barendrecht worden
-                voortgezet.
+                gaat, goede afstemming rondom de kraamperiode is belangrijk.
+                Wanneer jullie na een ziekenhuisbevalling naar huis mogen,
+                kan kraamzorg thuis mogelijk worden voortgezet. De
+                mogelijkheden bespreken we vooraf, zodat duidelijk is welke
+                ondersteuning bij jullie situatie past.
               </p>
 
               <p>
-                Voor de bevalling maken we graag kennis. Zo weet je wie er
-                straks bij jullie thuis komt en kunnen we vooraf bespreken wat
-                jullie belangrijk vinden tijdens de kraamperiode.
+                Met meer dan 22 jaar ervaring als kraamverzorgende bied ik
+                persoonlijke begeleiding en praktische ondersteuning tijdens
+                deze bijzondere periode. Voor de bevalling maken we graag
+                kennis. Zo weet je wie er straks bij jullie betrokken is en
+                kunnen we vooraf bespreken wat jullie belangrijk vinden
+                tijdens de kraamperiode.
               </p>
             </div>
 
@@ -258,10 +243,12 @@ export default function Page() {
               <h3 className="h-serif mb-4 text-xl">
                 Ook in de buurt van Barendrecht
               </h3>
+
               <p className="mb-5 text-sm leading-relaxed text-ink/70">
-                Naast Barendrecht bied ik kraamzorg in de bredere regio rond
-                Rotterdam-Zuid. Denk aan:
+                Naast Barendrecht kun je ook contact opnemen als je in de
+                omgeving woont. Denk bijvoorbeeld aan:
               </p>
+
               <div className="flex flex-wrap gap-2">
                 {[
                   "Rhoon",
@@ -280,9 +267,11 @@ export default function Page() {
                   </span>
                 ))}
               </div>
+
               <p className="mt-5 text-sm leading-relaxed text-ink/70">
-                Woon je niet in één van deze plaatsen? Neem gerust contact op
-                voor de mogelijkheden — in overleg is veel bespreekbaar.
+                De mogelijkheden zijn afhankelijk van de locatie en
+                beschikbaarheid. Neem gerust contact op om te bespreken of
+                kraamzorg bij jullie thuis mogelijk is.
               </p>
             </div>
           </div>
@@ -329,7 +318,7 @@ export default function Page() {
       <CtaBand
         eyebrow="Woon je in Barendrecht?"
         title="Vraag persoonlijke kraamzorg aan"
-        description="Neem telefonisch of via WhatsApp contact op met Cindy en bespreek jullie wensen voor de kraamperiode."
+        description="Neem telefonisch of via WhatsApp contact op met Cindy en bespreek jullie wensen en de mogelijkheden voor kraamzorg tijdens de kraamperiode."
       />
     </>
   );

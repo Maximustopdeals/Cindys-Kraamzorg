@@ -1,30 +1,32 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 
-const pageUrl = "https://cindyskraamzorg.nl/kraamzorg-spijkenisse";
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const pageUrl = `${SITE_URL}/kraamzorg-spijkenisse`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cindyskraamzorg.nl"),
+  metadataBase: new URL(SITE_URL),
   title: "Kraamzorg Spijkenisse | Persoonlijke kraamzorg van Cindy",
   description:
-    "Persoonlijke kraamzorg in Spijkenisse van Cindy. 22 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin. Vraag kraamzorg aan.",
+    "Persoonlijke kraamzorg in Spijkenisse van Cindy. Meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
   alternates: {
-    canonical: "/kraamzorg-spijkenisse",
+    canonical: pageUrl,
   },
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "/kraamzorg-spijkenisse",
+    url: pageUrl,
     siteName: "Cindy's Kraamzorg",
     title: "Kraamzorg Spijkenisse | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Spijkenisse van Cindy. 22 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
+      "Persoonlijke kraamzorg in Spijkenisse van Cindy. Meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
     images: [
       {
-        url: "/images/og-spijkenisse.jpg",
+        url: "/images/cindy-hero.webp",
         width: 1200,
         height: 630,
-        alt: "Kraamzorg in Spijkenisse — Cindy's Kraamzorg",
+        alt: "Cindy's Kraamzorg — persoonlijke kraamzorg",
       },
     ],
   },
@@ -32,8 +34,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kraamzorg Spijkenisse | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg in Spijkenisse van Cindy. 22 jaar ervaring, erkend door KCKZ.",
-    images: ["/images/og-spijkenisse.jpg"],
+      "Persoonlijke kraamzorg in Spijkenisse. Meer dan 22 jaar ervaring als kraamverzorgende.",
+    images: ["/images/cindy-hero.webp"],
   },
   robots: {
     index: true,
@@ -85,37 +87,28 @@ const jsonLd = {
         "Persoonlijke kraamzorg in Spijkenisse van Cindy, met deskundige begeleiding en praktische ondersteuning tijdens de kraamtijd.",
       inLanguage: "nl-NL",
       about: {
-        "@id": `${pageUrl}#business`,
+        "@id": BUSINESS_ID,
       },
       breadcrumb: {
         "@id": `${pageUrl}#breadcrumb`,
       },
     },
     {
-      "@type": "LocalBusiness",
-      "@id": `${pageUrl}#business`,
-      name: "Cindy's Kraamzorg",
-      telephone: "+31610890534",
-      url: "https://cindyskraamzorg.nl/",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Struytse Hoeck 106",
-        postalCode: "3224 HB",
-        addressLocality: "Hellevoetsluis",
-        addressCountry: "NL",
-      },
-      areaServed: {
-        "@type": "City",
-        name: "Spijkenisse",
-      },
-      serviceType: "Kraamzorg",
-    },
-    {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://cindyskraamzorg.nl/" },
-        { "@type": "ListItem", position: 2, name: "Kraamzorg Spijkenisse", item: pageUrl },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Kraamzorg Spijkenisse",
+          item: pageUrl,
+        },
       ],
     },
     {
@@ -133,13 +126,16 @@ const jsonLd = {
   ],
 };
 
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
 export default function Page() {
   return (
     <>
+      {/* Structured data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: jsonLdString,
         }}
       />
 

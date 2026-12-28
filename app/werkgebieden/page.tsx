@@ -2,30 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 
-const pageUrl = "https://cindyskraamzorg.nl/werkgebieden";
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const pageUrl = `${SITE_URL}/werkgebieden`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cindyskraamzorg.nl"),
+  metadataBase: new URL(SITE_URL),
   title: "Werkgebieden | Kraamzorg in Zuid-Holland door Cindy",
   description:
-    "Cindy's Kraamzorg is actief in Hellevoetsluis, Brielle, Voorne aan Zee, Spijkenisse, Rhoon & Poortugaal, Barendrecht, Rotterdam-Zuid en Goeree-Overflakkee. Bekijk jouw regio.",
+    "Persoonlijke kraamzorg in Hellevoetsluis, Brielle, Voorne aan Zee, Spijkenisse, Rhoon, Poortugaal, Barendrecht, Rotterdam-Zuid en Goeree-Overflakkee. Bekijk de werkgebieden en bespreek de mogelijkheden.",
   alternates: {
-    canonical: "/werkgebieden",
+    canonical: pageUrl,
   },
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "/werkgebieden",
+    url: pageUrl,
     siteName: "Cindy's Kraamzorg",
     title: "Werkgebieden | Kraamzorg in Zuid-Holland door Cindy",
     description:
-      "Cindy's Kraamzorg is actief in Hellevoetsluis, Brielle, Voorne aan Zee, Spijkenisse, Rhoon & Poortugaal, Barendrecht, Rotterdam-Zuid en Goeree-Overflakkee.",
+      "Ontdek de werkgebieden van Cindy's Kraamzorg. Persoonlijke kraamzorg in onder andere Hellevoetsluis, Brielle, Voorne aan Zee, Spijkenisse en omgeving.",
     images: [
       {
-        url: "/images/og-werkgebieden.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Werkgebieden van Cindy's Kraamzorg in Zuid-Holland",
+        url: "/images/cindy-hero.webp",
+        alt: "Cindy's Kraamzorg — persoonlijke kraamzorg",
       },
     ],
   },
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Werkgebieden | Kraamzorg in Zuid-Holland door Cindy",
     description:
-      "Cindy's Kraamzorg is actief in Hellevoetsluis, Brielle, Voorne aan Zee, Spijkenisse, Rhoon & Poortugaal, Barendrecht, Rotterdam-Zuid en Goeree-Overflakkee.",
-    images: ["/images/og-werkgebieden.jpg"],
+      "Bekijk de werkgebieden van Cindy's Kraamzorg en bespreek de mogelijkheden voor persoonlijke kraamzorg in jouw regio.",
+    images: ["/images/cindy-hero.webp"],
   },
   robots: {
     index: true,
@@ -61,7 +61,7 @@ const werkgebieden: Werkgebied[] = [
     name: "Hellevoetsluis",
     href: "/kraamzorg-hellevoetsluis",
     description:
-      "Jouw vertrouwde kraamverzorgende in de eigen plaats — snel bij je aan huis.",
+      "Persoonlijke kraamzorg in Hellevoetsluis, afgestemd op jouw gezin en de mogelijkheden.",
     plaatsen:
       "Nieuw-Helvoet · Nieuwenhoorn · Kooistee · Den Bonsen Hoek",
     regio: "Voorne-Putten",
@@ -70,7 +70,7 @@ const werkgebieden: Werkgebied[] = [
     name: "Brielle",
     href: "/kraamzorg-brielle",
     description:
-      "Persoonlijke kraamzorg in de vestingstad, afgestemd op jouw gezin.",
+      "Persoonlijke kraamzorg in de vestingstad, met aandacht voor jou en je gezin.",
     plaatsen: "Vierpolders · Zwartewaal · Rugge",
     regio: "Voorne-Putten",
   },
@@ -87,7 +87,7 @@ const werkgebieden: Werkgebied[] = [
     name: "Spijkenisse",
     href: "/kraamzorg-spijkenisse",
     description:
-      "Professionele zorg en praktische hulp op de groene eilanden.",
+      "Persoonlijke kraamzorg en praktische ondersteuning voor jouw gezin.",
     plaatsen: "Spijkenisse · Vriesland · Hekelingen",
     regio: "Voorne-Putten",
   },
@@ -95,7 +95,7 @@ const werkgebieden: Werkgebied[] = [
     name: "Rhoon & Poortugaal",
     href: "/kraamzorg-rhoon-poortugaal",
     description:
-      "Ook beschikbaar in de gemeente Albrandswaard, net onder Rotterdam.",
+      "Kraamzorg in Rhoon, Poortugaal en omgeving. Informeer naar de mogelijkheden.",
     plaatsen: "Rhoon · Poortugaal · Portland",
     regio: "Rotterdam-Zuid",
   },
@@ -103,7 +103,7 @@ const werkgebieden: Werkgebied[] = [
     name: "Barendrecht",
     href: "/kraamzorg-barendrecht",
     description:
-      "Persoonlijke kraamzorg voor gezinnen in Barendrecht en omgeving.",
+      "Persoonlijke kraamzorg voor gezinnen in Barendrecht en omliggende wijken.",
     plaatsen: "Carnisselande · Smitshoek · Buitenoord",
     regio: "Rotterdam-Zuid",
   },
@@ -111,7 +111,7 @@ const werkgebieden: Werkgebied[] = [
     name: "Rotterdam-Zuid",
     href: "/kraamzorg-rotterdam-zuid",
     description:
-      "Van Charlois tot IJsselmonde en van Feijenoord tot Hoogvliet.",
+      "Van Charlois tot IJsselmonde en van Feijenoord tot Hoogvliet. Bespreek de mogelijkheden voor jouw wijk.",
     plaatsen:
       "Charlois · Feijenoord · IJsselmonde · Hoogvliet · Pernis",
     regio: "Rotterdam-Zuid",
@@ -120,7 +120,7 @@ const werkgebieden: Werkgebied[] = [
     name: "Goeree-Overflakkee",
     href: "/kraamzorg-goeree-overflakkee",
     description:
-      "Persoonlijke kraamzorg op het hele eiland — van oost naar west.",
+      "Persoonlijke kraamzorg op Goeree-Overflakkee. Informeer naar de mogelijkheden in jouw woonplaats.",
     plaatsen:
       "Middelharnis · Sommelsdijk · Dirksland · Ouddorp · Stellendam",
     regio: "Zuid-Hollandse Eilanden",
@@ -136,8 +136,11 @@ const jsonLd = {
       url: pageUrl,
       name: "Werkgebieden van Cindy's Kraamzorg",
       description:
-        "Overzicht van alle werkgebieden waar Cindy's Kraamzorg actief is, van Voorne-Putten tot Goeree-Overflakkee en Rotterdam-Zuid.",
+        "Overzicht van de werkgebieden waar Cindy's Kraamzorg actief is, waaronder Voorne-Putten, Rotterdam-Zuid en Goeree-Overflakkee. De mogelijkheden zijn afhankelijk van de gewenste locatie en beschikbaarheid.",
       inLanguage: "nl-NL",
+      about: {
+        "@id": BUSINESS_ID,
+      },
       breadcrumb: {
         "@id": `${pageUrl}#breadcrumb`,
       },
@@ -150,7 +153,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://cindyskraamzorg.nl/",
+          item: `${SITE_URL}/`,
         },
         {
           "@type": "ListItem",
@@ -163,13 +166,15 @@ const jsonLd = {
   ],
 };
 
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
 export default function WerkgebiedenPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: jsonLdString,
         }}
       />
 
@@ -195,9 +200,11 @@ export default function WerkgebiedenPage() {
             </div>
 
             <p className="text-lg leading-relaxed text-ink/80 sm:text-xl">
-              Van Voorne-Putten tot Goeree-Overflakkee en van Rotterdam-Zuid
-              tot de Zuid-Hollandse eilanden — Cindy&apos;s Kraamzorg is
-              actief in heel Zuid-Holland.
+              Van Voorne-Putten tot Goeree-Overflakkee en Rotterdam-Zuid:
+              Cindy&apos;s Kraamzorg biedt persoonlijke kraamzorg in
+              verschillende plaatsen in de regio. Bekijk hieronder de
+              werkgebieden en neem gerust contact op om de mogelijkheden
+              en beschikbaarheid te bespreken.
             </p>
           </div>
         </div>
@@ -231,7 +238,7 @@ export default function WerkgebiedenPage() {
                 {/* Plaatsen */}
                 <div className="mb-6 mt-auto border-t border-ink/10 pt-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-ink/40">
-                    Inclusief
+                    Onder andere
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-ink/60">
                     {gebied.plaatsen}
@@ -259,7 +266,7 @@ export default function WerkgebiedenPage() {
               >
                 contact met me op
               </Link>{" "}
-              — in overleg is vaak meer mogelijk dan je denkt.
+              om te bespreken of kraamzorg op jouw locatie mogelijk is.
             </p>
           </div>
         </div>
@@ -268,7 +275,7 @@ export default function WerkgebiedenPage() {
       <CtaBand
         eyebrow="Klaar voor de start?"
         title="Vraag persoonlijke kraamzorg aan in jouw regio"
-        description="Meld je tijdig aan — dan is jouw plek gegarandeerd en kunnen we samen het perfecte zorgplan samenstellen."
+        description="Neem tijdig contact op om jouw wensen en de mogelijkheden voor kraamzorg te bespreken. Samen kijken we naar de gewenste zorg en de actuele beschikbaarheid."
       />
     </>
   );

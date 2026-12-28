@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 
-const pageUrl = "https://cindyskraamzorg.nl/kraamzorg-goeree-overflakkee";
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const pageUrl = `${SITE_URL}/kraamzorg-goeree-overflakkee`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cindyskraamzorg.nl"),
+  metadataBase: new URL(SITE_URL),
   title: "Kraamzorg Goeree-Overflakkee | Persoonlijke kraamzorg van Cindy",
   description:
-    "Persoonlijke kraamzorg op Goeree-Overflakkee van Cindy. 23 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin. Vraag kraamzorg aan.",
+    "Persoonlijke kraamzorg op Goeree-Overflakkee van Cindy. Meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
   alternates: {
-    canonical: "/kraamzorg-goeree-overflakkee",
+    canonical: pageUrl,
   },
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "/kraamzorg-goeree-overflakkee",
+    url: pageUrl,
     siteName: "Cindy's Kraamzorg",
     title: "Kraamzorg Goeree-Overflakkee | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg op Goeree-Overflakkee van Cindy. 23 jaar ervaring, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
+      "Persoonlijke kraamzorg op Goeree-Overflakkee van Cindy. Meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ en aandacht voor moeder, baby en gezin.",
     images: [
       {
-        url: "/images/og-goeree-overflakkee.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Kraamzorg op Goeree-Overflakkee — Cindy's Kraamzorg",
+        url: "/images/cindy-hero.webp",
+        alt: "Cindy's Kraamzorg — persoonlijke kraamzorg",
       },
     ],
   },
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kraamzorg Goeree-Overflakkee | Persoonlijke kraamzorg van Cindy",
     description:
-      "Persoonlijke kraamzorg op Goeree-Overflakkee van Cindy. 23 jaar ervaring, erkend door KCKZ.",
-    images: ["/images/og-goeree-overflakkee.jpg"],
+      "Persoonlijke kraamzorg op Goeree-Overflakkee. Meer dan 22 jaar ervaring als kraamverzorgende.",
+    images: ["/images/cindy-hero.webp"],
   },
   robots: {
     index: true,
@@ -64,32 +64,32 @@ const kernen = [
 ];
 
 const punten = [
-  "Kraamzorg op heel Goeree-Overflakkee",
-  "Van Middelharnis tot Ouddorp en van Stellendam tot Oude-Tonge",
-  "Korte lijnen met verloskundigen en het Van Weel-Bethesda Ziekenhuis",
-  "Erkend door KCKZ en volledig vergoed uit het basispakket",
+  "Kraamzorg in de regio Goeree-Overflakkee",
+  "Aandacht voor gezinnen in de verschillende dorpskernen",
+  "Afstemming met de betrokken verloskundige en andere zorgverleners",
+  "Erkend door KCKZ",
 ];
 
 const faqs = [
   {
     q: "In welke kernen van Goeree-Overflakkee werk je?",
-    a: "Ik bied kraamzorg op heel Goeree-Overflakkee: Middelharnis, Sommelsdijk, Dirksland, Ouddorp, Goedereede, Oude-Tonge, Nieuwe-Tonge, Stellendam, Melissant, Herkingen, Achthuizen, Den Bommel en Stad aan 't Haringvliet. Vooraf bespreken we jullie wensen en maken we duidelijke afspraken.",
+    a: "Ik richt mij op gezinnen in de verschillende kernen van Goeree-Overflakkee, waaronder Middelharnis, Sommelsdijk, Dirksland, Ouddorp, Goedereede, Oude-Tonge, Nieuwe-Tonge, Stellendam, Melissant, Herkingen, Achthuizen, Den Bommel en Stad aan 't Haringvliet. Of kraamzorg op jullie adres mogelijk is, hangt af van de planning en beschikbaarheid. Neem gerust contact op om jullie situatie te bespreken.",
   },
   {
-    q: "Hoe snel ben je bij mij op Goeree-Overflakkee?",
-    a: "Vanuit Hellevoetsluis rijd ik via de Haringvlietdam of via de A29 richting Goeree-Overflakkee. De exacte reistijd hangt af van je locatie op het eiland — reken op 30 tot 50 minuten. Ik plan de kraamzorg flexibel in, zodat ik er ben wanneer jij me nodig hebt, ook 's nachts als dat nodig is.",
+    q: "Hoe snel kun je bij mij op Goeree-Overflakkee zijn?",
+    a: "De reistijd is afhankelijk van de plaats waar jullie wonen, de verkeerssituatie en de route. Daarom doe ik geen vaste toezegging over een aankomsttijd. Tijdens het contact bespreken we de planning, bereikbaarheid en de mogelijkheden voor de start van de kraamzorg.",
   },
   {
     q: "Begeleid je ook thuisbevallingen op Goeree-Overflakkee?",
-    a: "Ja, bij een thuisbevalling in overleg met je verloskundige ben ik vanaf het moment van de bevalling aanwezig om direct over te nemen in de kraamzorg. Bij een poliklinische bevalling in het Van Weel-Bethesda Ziekenhuis in Dirksland of in een ziekenhuis in Rotterdam kom ik je thuis opvangen zodra jullie naar huis mogen.",
+    a: "Bij een thuisbevalling is de verloskundige verantwoordelijk voor de medische begeleiding. De inzet van de kraamverzorgende stemmen we vooraf af met jullie en de betrokken zorgverleners. Ook na een bevalling in het Van Weel-Bethesda Ziekenhuis in Dirksland of een ziekenhuis in Rotterdam kunnen we bespreken of kraamzorg thuis mogelijk is.",
   },
   {
     q: "Werk je samen met verloskundigen op het eiland?",
-    a: "Ja, ik werk samen met verloskundigen uit de regio Goeree-Overflakkee. Bij vragen of twijfel over het herstel of de baby schakel ik indien nodig direct met je verloskundige — dat geeft rust en zekerheid.",
+    a: "Goede afstemming met de betrokken verloskundige is belangrijk tijdens de kraamperiode. Bij bijzonderheden over het herstel van moeder of de gezondheid van de baby kan, wanneer dat nodig is, contact worden afgestemd met de verloskundige.",
   },
   {
     q: "Hoe vraag ik kraamzorg aan op Goeree-Overflakkee?",
-    a: "Via het aanmeldformulier op deze website, telefonisch op 06-10890534 of per WhatsApp. Bij voorkeur zodra je weet dat je zwanger bent, zo ben je verzekerd van een plek wanneer je die nodig hebt.",
+    a: "Neem telefonisch, via WhatsApp of via het contactformulier op deze website contact op. Het is verstandig om je tijdens de zwangerschap aan te melden, zodat we tijdig jullie wensen, de planning en de mogelijkheden kunnen bespreken.",
   },
 ];
 
@@ -105,36 +105,11 @@ const jsonLd = {
         "Persoonlijke kraamzorg op Goeree-Overflakkee van Cindy, met deskundige begeleiding en praktische ondersteuning tijdens de kraamtijd.",
       inLanguage: "nl-NL",
       about: {
-        "@id": `${pageUrl}#business`,
+        "@id": BUSINESS_ID,
       },
       breadcrumb: {
         "@id": `${pageUrl}#breadcrumb`,
       },
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": `${pageUrl}#business`,
-      name: "Cindy's Kraamzorg",
-      telephone: "+31610890534",
-      url: "https://cindyskraamzorg.nl/",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Struytse Hoeck 106",
-        postalCode: "3224 HB",
-        addressLocality: "Hellevoetsluis",
-        addressCountry: "NL",
-      },
-      areaServed: [
-        { "@type": "Place", name: "Goeree-Overflakkee" },
-        { "@type": "Place", name: "Middelharnis" },
-        { "@type": "Place", name: "Sommelsdijk" },
-        { "@type": "Place", name: "Dirksland" },
-        { "@type": "Place", name: "Ouddorp" },
-        { "@type": "Place", name: "Goedereede" },
-        { "@type": "Place", name: "Oude-Tonge" },
-        { "@type": "Place", name: "Stellendam" },
-      ],
-      serviceType: "Kraamzorg",
     },
     {
       "@type": "BreadcrumbList",
@@ -144,7 +119,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://cindyskraamzorg.nl/",
+          item: SITE_URL,
         },
         {
           "@type": "ListItem",
@@ -169,6 +144,8 @@ const jsonLd = {
   ],
 };
 
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
 export default function Page() {
   return (
     <>
@@ -176,7 +153,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: jsonLdString,
         }}
       />
 
@@ -225,37 +202,47 @@ export default function Page() {
 
             <div className="space-y-4 leading-relaxed">
               <p>
-                Ben je op zoek naar persoonlijke kraamzorg op Goeree-Overflakkee?
-                Dan wil je vooral kunnen vertrouwen op iemand die rustig,
-                deskundig en betrokken is. Tijdens de kraamtijd ondersteun ik
-                jullie bij de verzorging van jullie baby en help ik jullie om
-                samen jullie draai te vinden als gezin.
+                Ben je op zoek naar persoonlijke kraamzorg op
+                Goeree-Overflakkee? Dan wil je vooral kunnen vertrouwen op
+                iemand die rustig, deskundig en betrokken is. Tijdens de
+                kraamtijd ondersteun ik jullie bij de verzorging van jullie
+                baby en help ik jullie om samen jullie draai te vinden als
+                gezin.
               </p>
 
               <p>
-                Goeree-Overflakkee is een prachtig eiland met veel verschillende
-                dorpen en stadjes. Of je nu woont in <strong>Middelharnis,
-                Sommelsdijk, Dirksland, Ouddorp, Goedereede, Oude-Tonge,
-                Nieuwe-Tonge, Stellendam, Melissant, Herkingen, Achthuizen,
-                Den Bommel</strong> of <strong>Stad aan 't Haringvliet</strong> —
-                ik kom bij jullie thuis. Ik neem de tijd om jullie wensen te
-                leren kennen en stem mijn begeleiding af op wat jullie als
-                gezin nodig hebben.
+                Goeree-Overflakkee is een prachtig eiland met veel
+                verschillende dorpen en stadjes. Of je nu woont in{" "}
+                <strong>
+                  Middelharnis, Sommelsdijk, Dirksland, Ouddorp, Goedereede,
+                  Oude-Tonge, Nieuwe-Tonge, Stellendam, Melissant, Herkingen,
+                  Achthuizen, Den Bommel
+                </strong>{" "}
+                of <strong>Stad aan 't Haringvliet</strong>: neem gerust
+                contact op om de mogelijkheden voor kraamzorg op jullie adres
+                te bespreken. Ik neem de tijd om jullie wensen te leren kennen
+                en stem mijn begeleiding af op wat jullie als gezin nodig
+                hebben.
               </p>
 
               <p>
                 Of je nu thuis bevalt of na een ziekenhuisbevalling naar huis
-                gaat, ik zorg voor een rustige overgang naar de kraamperiode
-                thuis. Ik werk samen met verloskundigen uit de regio en met
-                het <strong>Van Weel-Bethesda Ziekenhuis</strong> in Dirksland.
-                Ook gezinnen die in een Rotterdams ziekenhuis bevallen en
-                daarna terugkeren naar het eiland kunnen bij mij terecht.
+                gaat, goede afstemming rondom de kraamperiode is belangrijk.
+                Wanneer jullie na een ziekenhuisbevalling naar huis mogen,
+                kan kraamzorg thuis mogelijk worden voortgezet. Ook wanneer
+                jullie bevallen in het{" "}
+                <strong>Van Weel-Bethesda Ziekenhuis</strong> in Dirksland of
+                een ziekenhuis in Rotterdam, kunnen we de mogelijkheden voor
+                kraamzorg thuis bespreken.
               </p>
 
               <p>
-                Voor de bevalling maken we graag kennis. Zo weet je wie er
-                straks bij jullie thuis komt en kunnen we vooraf bespreken wat
-                jullie belangrijk vinden tijdens de kraamperiode.
+                Met meer dan 22 jaar ervaring als kraamverzorgende bied ik
+                persoonlijke begeleiding en praktische ondersteuning tijdens
+                deze bijzondere periode. Voor de bevalling maken we graag
+                kennis. Zo weet je wie er bij jullie betrokken is en kunnen
+                we vooraf bespreken wat jullie belangrijk vinden tijdens de
+                kraamperiode.
               </p>
             </div>
 
@@ -277,12 +264,14 @@ export default function Page() {
             {/* Kernen-overzicht */}
             <div className="mt-12 rounded-2xl bg-cream p-6 sm:p-8">
               <h3 className="h-serif mb-4 text-xl">
-                Kernen van Goeree-Overflakkee waar ik kom
+                Kernen van Goeree-Overflakkee
               </h3>
+
               <p className="mb-5 text-sm leading-relaxed text-ink/70">
-                Van oost naar west — ik kom bij gezinnen thuis in alle kernen
-                van het eiland:
+                In de volgende dorpen en kernen kun je contact opnemen om de
+                mogelijkheden voor kraamzorg te bespreken:
               </p>
+
               <div className="flex flex-wrap gap-2">
                 {kernen.map((kern) => (
                   <span
@@ -293,9 +282,11 @@ export default function Page() {
                   </span>
                 ))}
               </div>
+
               <p className="mt-5 text-sm leading-relaxed text-ink/70">
-                Woon je in een kern die er niet bij staat? Neem gerust contact
-                op — ik kom op het hele eiland.
+                Woon je in een kern die er niet bij staat? Neem gerust
+                contact op. Samen bespreken we of kraamzorg op jullie adres
+                mogelijk is.
               </p>
             </div>
           </div>
@@ -342,7 +333,7 @@ export default function Page() {
       <CtaBand
         eyebrow="Woon je op Goeree-Overflakkee?"
         title="Vraag persoonlijke kraamzorg aan"
-        description="Neem telefonisch of via WhatsApp contact op met Cindy en bespreek jullie wensen voor de kraamperiode."
+        description="Neem telefonisch of via WhatsApp contact op met Cindy en bespreek jullie wensen en de mogelijkheden voor kraamzorg tijdens de kraamperiode."
       />
     </>
   );

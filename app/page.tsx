@@ -4,22 +4,67 @@ import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import { AANMELD_URL } from "@/components/Navbar";
 
+const SITE_URL = "https://cindyskraamzorg.nl";
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const PAGE_URL = SITE_URL;
+
 export const metadata: Metadata = {
-  title: "Cindy's Kraamzorg | Persoonlijke kraamzorg in Hellevoetsluis & Zuid-Holland",
+  title:
+    "Cindy's Kraamzorg | Persoonlijke kraamzorg in Hellevoetsluis & omgeving",
   description:
-    "Kraamzorg met rust, liefde en 23 jaar ervaring. Erkend door KCKZ. Actief in Hellevoetsluis, Brielle, Voorne aan Zee en Spijkenisse. Vraag je kraamzorg eenvoudig online aan.",
+    "Persoonlijke kraamzorg in Hellevoetsluis en omgeving. Met meer dan 22 jaar ervaring als kraamverzorgende, erkend door KCKZ. Ontdek de mogelijkheden en meld je aan.",
+  alternates: {
+    canonical: PAGE_URL,
+  },
 };
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      name: "Cindy's Kraamzorg",
+      url: SITE_URL,
+      inLanguage: "nl-NL",
+      publisher: {
+        "@id": BUSINESS_ID,
+      },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}/#webpage`,
+      url: PAGE_URL,
+      name: "Cindy's Kraamzorg | Persoonlijke kraamzorg in Hellevoetsluis en omgeving",
+      description:
+        "Persoonlijke kraamzorg aan huis in Hellevoetsluis en omgeving, met meer dan 22 jaar ervaring als kraamverzorgende.",
+      isPartOf: {
+        "@id": WEBSITE_ID,
+      },
+      about: {
+        "@id": BUSINESS_ID,
+      },
+      mainEntity: {
+        "@id": BUSINESS_ID,
+      },
+      inLanguage: "nl-NL",
+    },
+  ],
+};
+
+const homeJsonLdString = JSON.stringify(homeJsonLd).replace(/</g, "\\u003c");
 
 const regios = [
   {
     name: "Hellevoetsluis",
     href: "/kraamzorg-hellevoetsluis",
-    text: "Jouw vertrouwde kraamverzorgende in de eigen plaats, snel bij je aan huis.",
+    text: "Persoonlijke kraamzorg in Hellevoetsluis, afgestemd op jouw gezin en de beschikbare mogelijkheden.",
   },
   {
     name: "Brielle",
     href: "/kraamzorg-brielle",
-    text: "Persoonlijke kraamzorg in de vestingstad, afgestemd op jouw gezin.",
+    text: "Betrokken kraamzorg in Brielle, met aandacht voor moeder, baby en gezin.",
   },
   {
     name: "Voorne aan Zee",
@@ -29,42 +74,51 @@ const regios = [
   {
     name: "Spijkenisse",
     href: "/kraamzorg-spijkenisse",
-    text: "Professionele zorg en praktische hulp op de groene eilanden.",
+    text: "Persoonlijke kraamzorg in Spijkenisse, met aandacht voor een fijne start als gezin.",
   },
 ];
 
 const diensten = [
   {
     title: "Kraamzorg op maat",
-    text: "Een persoonlijk zorgplan, volledig afgestemd op jouw wensen, gezin en situatie.",
+    text: "Persoonlijke kraamzorg en begeleiding, afgestemd op jouw wensen, gezin en situatie.",
     cta: { href: "/kraamzorg", label: "Lees meer" },
   },
   {
     title: "Deskundig advies",
-    text: "Vragen over zwangerschap, bevalling of borstvoeding? Je krijgt altijd een eerlijk, professioneel antwoord.",
+    text: "Vragen over zwangerschap, bevalling of borstvoeding? Je kunt bij Cindy terecht voor persoonlijke en deskundige uitleg.",
     cta: { href: "/contact", label: "Contact opnemen" },
   },
   {
     title: "Maak kennis met Cindy",
-    text: "Erkend door KCKZ, ruim 23 jaar ervaring en een hart voor gezinnen. Leer Cindy kennen.",
+    text: "Erkend door KCKZ en met meer dan 22 jaar ervaring als kraamverzorgende. Ontdek wie Cindy is en wat zij belangrijk vindt.",
     cta: { href: "/over-mij", label: "Over mij" },
   },
 ];
 
 const stats = [
-  { value: "23+", label: "Jaar ervaring" },
   { value: "100+", label: "Gezinnen verzorgd" },
-  { value: "24/7", label: "Voor jou beschikbaar" },
+  {
+    value: "7 dagen",
+    label: "Per week bereikbaar",
+    description: "Telefonisch bereikbaar van 08:00 tot 22:00 uur.",
+  },
+  { value: "22+", label: "Jaar ervaring" },
 ];
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: homeJsonLdString }}
+      />
+
       {/* ============ HERO ============ */}
       <section className="relative flex min-h-[92vh] items-center overflow-hidden">
         <Image
           src="/images/cindy-hero.webp"
-          alt="Cindy van Cindy's Kraamzorg met pasgeboren baby en zusje — Persoonlijke kraamzorg in Hellevoetsluis"
+          alt="Cindy van Cindy's Kraamzorg met een pasgeboren baby en haar zusje"
           fill
           priority
           fetchPriority="high"
@@ -82,18 +136,19 @@ export default function Home() {
             </p>
 
             <h1 className="h-serif animate-fade-up text-4xl leading-[1.1] text-white sm:text-5xl lg:text-6xl">
-              Kraamzorg met rust, liefde &amp; ervaring in Hellevoetsluis
+              Persoonlijke kraamzorg met rust, liefde &amp; ervaring
             </h1>
 
-            <div className="my-8 h-px w-24 bg-blush/60 mx-auto sm:mx-0" />
+            <div className="my-8 mx-auto h-px w-24 bg-blush/60 sm:mx-0" />
 
             <p className="animate-fade-up text-lg leading-relaxed text-white/90 [animation-delay:150ms]">
-              Bij Cindy&apos;s Kraamzorg draait alles om jouw vertrouwen en comfort.
-              Met ruim 23 jaar ervaring begeleid ik jullie eerste dagen als gezin,
-              warm, deskundig en volledig afgestemd op jullie wensen.
+              Bij Cindy&apos;s Kraamzorg draait alles om jouw vertrouwen en
+              comfort. Met meer dan 22 jaar ervaring als kraamverzorgende
+              begeleid ik jullie eerste dagen als gezin, warm, deskundig en
+              afgestemd op jullie wensen.
             </p>
 
-            <div className="animate-fade-up mt-10 flex flex-wrap items-center justify-center sm:justify-start gap-4 [animation-delay:300ms]">
+            <div className="animate-fade-up mt-10 flex flex-wrap items-center justify-center gap-4 sm:justify-start [animation-delay:300ms]">
               <a
                 href={AANMELD_URL}
                 target="_blank"
@@ -114,7 +169,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ FELICITATIE — high-end tekstsectie ============ */}
+      {/* ============ FELICITATIE ============ */}
       <section className="relative overflow-hidden py-24 sm:py-32">
         <div
           className="pointer-events-none absolute -right-32 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-blush/30 blur-3xl"
@@ -138,15 +193,17 @@ export default function Home() {
             <div className="divider-leaf mx-auto my-8">✦</div>
 
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-ink/80 sm:text-xl">
-              Een warme felicitatie met de prachtige spruit die groeit in jouw buik.
-              Het is een periode vol vreugde, maar ook met vragen en spanning.
+              Een warme felicitatie met het kleine wonder dat groeit in jouw
+              buik. Het is een bijzondere periode vol vreugde, maar soms ook
+              met vragen en spanning.
             </p>
 
             <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink/70">
-              Bij Cindy&apos;s Kraamzorg in <strong>Hellevoetsluis &amp; omliggende gebieden</strong> vind ik
-              het belangrijk dat je je gerust voelt. Ik sta klaar om je met
-              <strong> vakmanschap en warmte</strong> te begeleiden — van de eerste dag
-              tot een zorgeloze overdracht.
+              Bij Cindy&apos;s Kraamzorg in{" "}
+              <strong>Hellevoetsluis en omgeving</strong> vind ik het belangrijk
+              dat je je op je gemak voelt. Ik sta klaar om je met{" "}
+              <strong>vakmanschap en warmte</strong> te begeleiden tijdens de
+              eerste dagen met jullie baby.
             </p>
 
             <div className="mt-12">
@@ -176,26 +233,43 @@ export default function Home() {
               Persoonlijke kraamzorg in jouw buurt
             </h2>
             <p className="mt-4">
-              Woon je in Hellevoetsluis, Brielle, Voorne aan Zee of Spijkenisse? Als
-              ervaren kraamverzorgende bied ik professionele begeleiding precies
-              waar jij het nodig hebt: bij jou thuis.
+              Woon je in Hellevoetsluis, Brielle, Voorne aan Zee of
+              Spijkenisse? Cindy biedt persoonlijke kraamzorg aan huis. Neem
+              gerust contact op om de mogelijkheden en beschikbaarheid voor
+              jouw woonplaats te bespreken.
             </p>
           </div>
+
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {regios.map((r) => (
               <Link key={r.name} href={r.href} className="card-soft group block">
-                <h3 className="h-serif mb-2 text-xl group-hover:text-terracotta">{r.name}</h3>
-                <p className="mb-4 text-sm leading-relaxed text-ink/70">{r.text}</p>
+                <h3 className="h-serif mb-2 text-xl group-hover:text-terracotta">
+                  {r.name}
+                </h3>
+                <p className="mb-4 text-sm leading-relaxed text-ink/70">
+                  {r.text}
+                </p>
                 <span className="text-sm font-semibold text-terracotta">
                   Bekijk kraamzorg in {r.name} →
                 </span>
               </Link>
             ))}
           </div>
+
           <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-ink/60">
-            Ook beschikbaar in Rhoon, Poortugaal, Barendrecht, Rotterdam-Zuid en
-            Goeree-Overflakkee — en verder weg in overleg.
+            Ook aanvragen uit Rhoon, Poortugaal, Barendrecht, Rotterdam-Zuid
+            en Goeree-Overflakkee zijn welkom. Neem contact op om te bespreken
+            of kraamzorg op jouw locatie mogelijk is.
           </p>
+
+          <div className="mt-6 text-center">
+            <Link
+              href="/werkgebieden"
+              className="text-sm font-semibold text-terracotta transition-colors hover:text-terracottaDark"
+            >
+              Bekijk alle werkgebieden →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -205,15 +279,19 @@ export default function Home() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow mb-3">Hoe ik je help</p>
             <h2 className="h-serif text-3xl sm:text-4xl">
-              Alles voor de beste start van jullie gezin
+              Alles voor een fijne start van jullie gezin
             </h2>
           </div>
+
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {diensten.map((d) => (
               <article key={d.title} className="card-soft flex flex-col">
                 <h3 className="h-serif mb-3 text-2xl">{d.title}</h3>
                 <p className="mb-6 flex-1 text-ink/70">{d.text}</p>
-                <Link href={d.cta.href} className="font-semibold text-terracotta hover:text-terracottaDark">
+                <Link
+                  href={d.cta.href}
+                  className="font-semibold text-terracotta hover:text-terracottaDark"
+                >
                   {d.cta.label} →
                 </Link>
               </article>
@@ -228,41 +306,55 @@ export default function Home() {
           <div className="order-2 lg:order-1">
             <Image
               src="/images/cindy-kraamzorg.webp"
-              alt="Cindy van Cindy's Kraamzorg verzorgt een pasgeboren baby op de commode — persoonlijke kraamzorg aan huis"
+              alt="Cindy verzorgt een pasgeboren baby tijdens de kraamzorg"
               width={900}
               height={1200}
               className="rounded-[2rem] object-cover shadow-soft"
             />
           </div>
+
           <div className="order-1 lg:order-2">
             <p className="eyebrow mb-3">Jouw comfort voorop</p>
             <h2 className="h-serif text-3xl sm:text-4xl">
               Persoonlijke aandacht staat centraal
             </h2>
             <div className="divider-leaf mt-6 mb-6">✦</div>
+
             <ul className="space-y-5">
               <li className="flex gap-4">
-                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">✦</span>
+                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">
+                  ✦
+                </span>
                 <p>
-                  Ik neem de tijd om jullie te leren kennen. Samen stellen we een
-                  <strong> op-maat-gemaakt kraamzorgplan</strong> op, volledig afgestemd op jullie situatie.
+                  Ik neem de tijd om jullie te leren kennen. Samen bespreken we
+                  een <strong>persoonlijk kraamzorgplan</strong>, afgestemd op
+                  jullie situatie en wensen.
                 </p>
               </li>
+
               <li className="flex gap-4">
-                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">✦</span>
+                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">
+                  ✦
+                </span>
                 <p>
-                  Naast zorg voor moeder en baby bied ik <strong>praktische hulp</strong> in het
-                  huishouden: van maaltijden bereiden tot boodschappen doen.
+                  Naast zorg voor moeder en baby bied ik, passend bij de
+                  gemaakte zorgafspraken, <strong>praktische ondersteuning</strong>{" "}
+                  in het huishouden.
                 </p>
               </li>
+
               <li className="flex gap-4">
-                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">✦</span>
+                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">
+                  ✦
+                </span>
                 <p>
-                  Kortdurend of langdurig: ik sta garant voor <strong>hoogwaardige ondersteuning</strong> in
+                  Mijn doel is om jullie een fijne start te geven met{" "}
+                  <strong>deskundige en betrokken ondersteuning</strong> in
                   Hellevoetsluis en omgeving.
                 </p>
               </li>
             </ul>
+
             <div className="mt-8 flex flex-wrap gap-3">
               <span className="rounded-full bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-espresso shadow-card">
                 Flexibele planning
@@ -287,12 +379,17 @@ export default function Home() {
               <p className="mt-2 text-sm font-semibold uppercase tracking-widest text-ink/60">
                 {s.label}
               </p>
+              {s.description && (
+                <p className="mt-2 text-sm leading-relaxed text-ink/60">
+                  {s.description}
+                </p>
+              )}
             </div>
           ))}
         </div>
       </section>
 
-      {/* ============ KCKZ — high-end tekstsectie ============ */}
+      {/* ============ KCKZ ============ */}
       <section className="relative overflow-hidden bg-cream py-24 sm:py-32">
         <div
           className="pointer-events-none absolute -left-32 top-1/2 h-[400px] w-[400px] -translate-y-1/2 rounded-full bg-terracotta/10 blur-3xl"
@@ -301,7 +398,7 @@ export default function Home() {
 
         <div className="container-site relative">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow mb-4">Erkend &amp; gecertificeerd</p>
+            <p className="eyebrow mb-4">Erkend door KCKZ</p>
 
             <div className="mx-auto mb-8 flex items-center justify-center gap-4">
               <span className="h-px w-16 bg-terracotta/40" />
@@ -310,29 +407,25 @@ export default function Home() {
             </div>
 
             <h2 className="h-serif text-4xl leading-tight sm:text-5xl">
-              Kwaliteit die je kunt vertrouwen
+              Kwaliteit en vertrouwen
             </h2>
 
             <div className="divider-leaf mx-auto my-8">✦</div>
 
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-ink/80 sm:text-xl">
-              Cindy&apos;s Kraamzorg is erkend door <strong>KCKZ</strong> en voldoet aan de
-              strenge kwaliteitseisen van <strong>KIWA</strong>-certificering.
+              Cindy&apos;s Kraamzorg is erkend door <strong>KCKZ</strong>.
             </p>
 
             <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink/70">
-              Je kiest dus niet alleen voor warmte, maar ook voor zorg die
-              professioneel is geborgd. Daarnaast werkt Cindy samen met verloskundigen
-              en collega&apos;s in de regio — zodat je altijd verweven bent in een sterk
-              zorgnetwerk.
+              Deskundigheid en persoonlijke aandacht horen bij elkaar. Goede
+              kraamzorg sluit aan op de begeleiding van de verloskundige en
+              andere betrokken zorgverleners. Waar nodig vindt afstemming
+              plaats met de betrokken professionals.
             </p>
 
             <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
               <span className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-espresso shadow-card">
                 KCKZ Erkend
-              </span>
-              <span className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-espresso shadow-card">
-                KIWA Gecertificeerd
               </span>
               <span className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-espresso shadow-card">
                 EHBO Gecertificeerd
@@ -347,9 +440,9 @@ export default function Home() {
       </section>
 
       <CtaBand
-        eyebrow="Besluit nu"
-        title="Geef jezelf de rust die je verdient in de eerste week"
-        description="De agenda vult zich snel — meld je tijdig aan voor een zorgeloze kraamweek."
+        eyebrow="Persoonlijk contact"
+        title="Een fijne start voor jullie gezin begint met goede kraamzorg"
+        description="Neem tijdig contact op om jullie wensen en de mogelijkheden voor kraamzorg te bespreken."
       />
     </>
   );
